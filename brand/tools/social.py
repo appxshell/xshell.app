@@ -17,11 +17,14 @@ FONT_DIRS = [Path('/usr/share/fonts/opentype/inter'), Path.home() / '.fonts', Pa
 # 每个产品一句话，英文，跟官网英文版一致。
 TAGLINES = {
     'xshell': 'Native, easy-to-use shells for the apps you use.',
-    'dsh': 'DeepSeek Harness on every device.',
-    'link': 'Direct connections between your devices, with a relay you can host.',
+    'dsh': 'A native client for DeepSeek Harness on every device.',
+    'link': 'Direct connections between your devices.',
     'browser': 'A cross-platform browser shell.',
     'notes': 'Notes that work the same everywhere.',
+    'ui': 'Interface components and the app template for App X Shell.',
 }
+# ui.xshell 是组件库，不是壳：用母品牌的标志加文字名，没有产品色，也不带 “Shell”。
+EXTRA = {'ui': {'id': 'ui', 'kind': 'master', 'name': 'ui.xshell', 'suffix': '', 'domain': 'xshell.app'}}
 FOOTNOTE = {'dsh': 'Built on DeepSeek Harness. Not an official DeepSeek product.'}
 
 
@@ -42,7 +45,7 @@ def polyline(draw, pts, color, width):
 
 
 def make(reg, pid, out):
-    prod = next(p for p in reg['products'] if p['id'] == pid)
+    prod = EXTRA.get(pid) or next(p for p in reg['products'] if p['id'] == pid)
     paper, ink, muted = reg['paper']['light'], reg['ink']['light'], reg['secondary']['light']
     right = reg['neutral']['light'] if prod['kind'] == 'master' else prod['color']['light']
 
@@ -52,7 +55,7 @@ def make(reg, pid, out):
     # 字标组合：64 单位高的标志 + 28 单位的字，和 lockup.svg 同比例放大。
     s = 3.2 * SS
     bold, regular = font('Inter-Bold.otf', 28 * 3.2), font('Inter-Regular.otf', 28 * 3.2)
-    name, shell = prod['name'], ' Shell'
+    name, shell = prod['name'], prod.get('suffix', ' Shell')
     w_name = d.textlength(name, font=bold)
     w_shell = d.textlength(shell, font=regular)
     total = 78 * s + w_name + w_shell - 12 * s  # 标志左侧留白 12 单位不计入居中
