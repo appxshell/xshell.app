@@ -22,9 +22,14 @@ TAGLINES = {
     'browser': 'A cross-platform browser shell.',
     'notes': 'Notes that work the same everywhere.',
     'ui': 'Interface components and the app template for App X Shell.',
+    'skills': 'The conventions and agent skills of every App X Shell repository.',
 }
 # ui.xshell 是组件库，不是壳：用母品牌的标志加文字名，没有产品色，也不带 “Shell”。
-EXTRA = {'ui': {'id': 'ui', 'kind': 'master', 'name': 'ui.xshell', 'suffix': '', 'domain': 'xshell.app'}}
+EXTRA = {
+    'ui': {'id': 'ui', 'kind': 'master', 'name': 'ui.xshell', 'suffix': '', 'domain': 'xshell.app'},
+    # appxshell/skills 是组织的规范仓库，也不是壳：同样用母品牌标志。
+    'skills': {'id': 'skills', 'kind': 'master', 'name': 'appxshell/skills', 'suffix': '', 'domain': 'github.com/appxshell/skills'},
+}
 FOOTNOTE = {'dsh': 'Built on DeepSeek Harness. Not an official DeepSeek product.'}
 
 
