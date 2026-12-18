@@ -1,5 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+import fumadocs from '@fumadocs/astro';
 
 // 官网域名 xshell.app（仓库里的 CNAME）。要在 https://appxshell.github.io/xshell.app/ 这类子路径下预览时，
 // 构建时设 SITE_URL=https://appxshell.github.io、BASE_PATH=/xshell.app 。
@@ -10,4 +12,9 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
+  // 文档站 /docs 和 /zh/docs 用 Fumadocs；样式来自 packages/docs-theme。
+  integrations: [fumadocs({ components: './src/docs/mdx.tsx' })],
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

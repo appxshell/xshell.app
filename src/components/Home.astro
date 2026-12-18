@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Mark from './Mark.astro';
 import { shells } from '../data/site';
-import { t, home, trademarksPath, type Lang } from '../i18n';
+import { t, home, trademarksPath, docsPath, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -26,6 +26,7 @@ const layerShells = shells.filter((s) => s.id !== 'link');
           <a href="#platforms">{d.nav.platforms}</a>
           <a href="#stack">{d.nav.stack}</a>
           <a href="#roadmap">{d.nav.roadmap}</a>
+          <a href={docsPath(lang)}>{d.nav.docs}</a>
           <a href={github}>GitHub</a>
           <a class="lang" href={home(d.switchTo)} hreflang={d.switchTo === 'zh' ? 'zh-CN' : 'en'} lang={d.switchTo === 'zh' ? 'zh-CN' : 'en'}>{d.switchLabel}</a>
         </div>

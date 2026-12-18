@@ -12,10 +12,13 @@ Each shell lives in its own repository, for example [dsh-shell](https://github.c
 
 - [Brand guidelines](brand/README.md): mark, wordmark, app icons, display forms, and how to add a new shell.
 - [Roadmap](ROADMAP.md) (Chinese)
+- [Docs theme](packages/docs-theme/README.md): `@appxshell/docs-theme`, the shared look of every project's docs site.
 
 ## Website
 
 The website is built with [Astro](https://astro.build). The source is in `src/`, with English at `/` and Simplified Chinese at `/zh/`. Pushes to `main` are deployed to GitHub Pages by GitHub Actions (`.github/workflows/deploy.yml`) at <https://xshell.app> (see `public/CNAME`). Product names, colors and domains are read from `brand/products.json`.
+
+The docs at `/docs` and `/zh/docs` are built with [Fumadocs](https://www.fumadocs.dev/docs/astro) in the same Astro project: pages are in `content/docs/` (`page.mdx` in English, `page.zh.mdx` in Chinese), the code is in `src/docs/`, and the look comes from `packages/docs-theme/`.
 
 ```sh
 npm install

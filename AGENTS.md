@@ -9,7 +9,8 @@ Before changing anything, load the organization's skills: `npx skills add appxsh
 
 - `npm ci`: installs from `package-lock.json`.
 - `npm run dev`: local site.
-- `npm run build`: builds into `dist/`; it is the only check so far.
+- `npm run build`: builds into `dist/`, including the docs; it is the only check so far.
+- `npm run tokens -w @appxshell/docs-theme`: regenerates the docs theme's colors and product list after `brand/` changes.
 - `python3 -I brand/tools/social.py brand/products.json <out> <id>`: regenerates a social preview.
 
 ## Working here
@@ -17,6 +18,9 @@ Before changing anything, load the organization's skills: `npx skills add appxsh
 - Every page exists in English and Chinese; a change to one is a change to both (`src/i18n/`).
 - `TRADEMARKS.md` and `TRADEMARKS.zh.md` are rendered as they are at `/trademarks/` and `/zh/trademarks/`; change both
   together.
+- Docs pages are in `content/docs/`, English `page.mdx` and Chinese `page.zh.mdx`, with `meta.json` and `meta.zh.json`
+  for the order. Docs code is in `src/docs/`; the shared look is `packages/docs-theme/`, used by every project's docs
+  site, so keep project-specific things out of it.
 - `brand/` is the source of truth for names, colors, and logos (`naming.md`, `tokens.json`, `products.json`); the
   site and other repositories take them from here.
 

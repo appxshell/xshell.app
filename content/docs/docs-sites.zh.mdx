@@ -1,0 +1,98 @@
+---
+title: 文档站
+description: 各项目怎么做出和本站一样的文档站。
+---
+
+每个项目的文档站都用 [Fumadocs](https://www.fumadocs.dev/docs/astro) 的 Astro 版来搭，样式统一来自一个共用包
+`@appxshell/docs-theme`。外观都在这个包里，各项目只写自己的页面。文档放在仓库哪里，以
+[CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md) 为准。
+
+## 主题包提供什么
+
+- **来自品牌的配色和字体**：纸色底、墨色字、细线分割，浅色深色都有。数值由 `brand/tokens.json` 生成，品牌一改，所有文档站跟着变。
+- **产品色只用在图形上**：标志的右壳和当前页旁边的竖条。产品色不用来写小字。
+- **字标**放在导航里（`DSH Shell Docs`），旁边是回到 xshell.app 的链接和 GitHub 仓库。
+- **页脚**和 xshell.app 一样，可以加一行产品必须写的说明。
+- **Fumadocs 界面的中文**（搜索、页面操作、目录等）。
+
+## 给项目接上
+
+<Steps>
+<Step>
+
+### 从 Astro 模板开始
+
+在项目的 `website/` 目录里：
+
+```bash
+npm create fumadocs-app@latest -- --template astro
+```
+
+</Step>
+<Step>
+
+### 加上主题
+
+装上 `@appxshell/docs-theme`，把站点 CSS 里 Fumadocs 的配色引入换成：
+
+```css title="src/styles/global.css"
+@import 'tailwindcss';
+@import '@appxshell/docs-theme/theme.css';
+```
+
+</Step>
+<Step>
+
+### 设好产品
+
+在页面的 `<html>` 上写 `brand/products.json` 里的产品 id，再用共用的布局选项：
+
+```astro title="src/layouts/Layout.astro"
+<html lang={lang} data-shell="dsh">
+```
+
+```tsx title="src/lib/layout.shared.tsx"
+import { xshellLayout } from '@appxshell/docs-theme';
+
+export function baseOptions(lang: 'en' | 'zh' = 'en') {
+  return xshellLayout({ shell: 'dsh', lang });
+}
+```
+
+属于母品牌的站点（比如 ui.xshell）不写 `shell` 和 `data-shell`，用 `name` 在标志旁边写它自己的名字。
+
+</Step>
+<Step>
+
+### 加上中文
+
+按 [Fumadocs 国际化](https://www.fumadocs.dev/docs/astro/internationalization)设好 `en` 和 `zh`（英文不带前缀），再加上主题包里的中文：
+
+```ts title="src/lib/layout.shared.tsx"
+import { uiTranslations } from 'fumadocs-ui/i18n';
+import { zhTranslations } from '@appxshell/docs-theme';
+
+export const translations = i18n.translations().extend(uiTranslations()).preset('zh', zhTranslations);
+```
+
+每页写两份：英文 `page.mdx`，中文 `page.zh.mdx`。
+
+</Step>
+<Step>
+
+### 加上页脚
+
+把主题包的页脚交给页面，它会排在上一页、下一页链接的下面：
+
+```tsx title="src/components/docs.tsx"
+<DocsPage toc={toc} footer={{ children: <Footer lang={lang} /> }}>
+```
+
+DSH Shell 把它的说明通过 `note` 传进去。
+
+</Step>
+</Steps>
+
+## 主题包在哪
+
+主题包在 xshell.app 仓库的 [`packages/docs-theme`](https://github.com/appxshell/xshell.app/tree/main/packages/docs-theme)，本站直接用它。它还没发布到 npm，发布之前其他仓库装不了。
