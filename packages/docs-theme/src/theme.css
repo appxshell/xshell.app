@@ -1,0 +1,99 @@
+/*
+ * App X Shell theme for Fumadocs. Import it right after Tailwind:
+ *
+ *   @import 'tailwindcss';
+ *   @import '@appxshell/docs-theme/theme.css';
+ *
+ * Black, white and gray like xshell.app: paper background, ink text, thin lines. The product color (--xs-accent)
+ * is used only for graphics: the right shell of the mark and the bar beside the current page in the sidebar.
+ * It never colors small text, because product colors are only about 3.5:1 on paper (see brand/tokens.json).
+ */
+@import 'fumadocs-ui/css/preset.css';
+@import './tokens.css';
+
+/* Let Tailwind see the class names used by this package's components. */
+@source './';
+
+@theme {
+  --font-sans: -apple-system, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC',
+    'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Fumadocs colors, all taken from the brand tokens. Light and dark switch through --xs-* in tokens.css. */
+  --color-fd-background: var(--xs-paper);
+  --color-fd-foreground: var(--xs-ink);
+  --color-fd-muted: color-mix(in srgb, var(--xs-ink) 5%, var(--xs-paper));
+  --color-fd-muted-foreground: var(--xs-ink-muted);
+  --color-fd-popover: var(--xs-raised);
+  --color-fd-popover-foreground: var(--xs-ink);
+  --color-fd-card: var(--xs-raised);
+  --color-fd-card-foreground: var(--xs-ink);
+  --color-fd-border: var(--xs-line);
+  --color-fd-primary: var(--xs-ink);
+  --color-fd-primary-foreground: var(--xs-paper);
+  --color-fd-secondary: color-mix(in srgb, var(--xs-ink) 5%, var(--xs-paper));
+  --color-fd-secondary-foreground: var(--xs-ink);
+  --color-fd-accent: color-mix(in srgb, var(--xs-ink) 7%, var(--xs-paper));
+  --color-fd-accent-foreground: var(--xs-ink);
+  --color-fd-ring: var(--xs-neutral);
+  --color-fd-overlay: color-mix(in srgb, var(--xs-ink) 20%, transparent);
+}
+
+/* Fumadocs' status colors, kept as they are (each color preset defines them). */
+@theme static {
+  --color-fd-info: oklch(62.3% 0.214 259.815);
+  --color-fd-warning: oklch(76.9% 0.188 70.08);
+  --color-fd-error: oklch(63.7% 0.237 25.331);
+  --color-fd-success: oklch(72.3% 0.219 149.579);
+  --color-fd-idea: oklch(70.5% 0.209 60.849);
+  --color-fd-diff-remove: rgba(200, 10, 100, 0.12);
+  --color-fd-diff-remove-symbol: rgb(230, 10, 100);
+  --color-fd-diff-add: rgba(14, 180, 100, 0.1);
+  --color-fd-diff-add-symbol: rgb(10, 200, 100);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scrollbar-gutter: stable;
+  }
+
+  html > body[data-scroll-locked] {
+    margin-right: 0px !important;
+    --removed-body-scroll-bar-size: 0px !important;
+  }
+}
+
+/* Headings set like xshell.app: weight 650, tighter letter spacing. */
+#nd-page h1 {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+#nd-page .prose :is(h2, h3) {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* Links in the text stay ink and are underlined, as on xshell.app. */
+#nd-page .prose a:not([data-card]) {
+  color: var(--xs-ink);
+  text-decoration-color: var(--xs-line);
+  text-underline-offset: 3px;
+}
+#nd-page .prose a:not([data-card]):hover {
+  text-decoration-color: var(--xs-ink);
+}
+
+/* The current page in the sidebar: ink text and a thin bar in the product color. */
+#nd-sidebar a[data-active='true'] {
+  color: var(--xs-ink);
+  background: color-mix(in srgb, var(--xs-ink) 6%, transparent);
+  box-shadow: inset 2px 0 0 var(--xs-accent);
+}
+
+/* The mark: rounded strokes, no fill. */
+svg.xs-mark path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
