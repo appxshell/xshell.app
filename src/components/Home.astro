@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Mark from './Mark.astro';
 import { shells } from '../data/site';
-import { t, home, type Lang } from '../i18n';
+import { t, home, trademarksPath, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -142,7 +142,7 @@ const layerShells = shells.filter((s) => s.id !== 'link');
   <footer>
     <div class="wrap foot">
       <div class="brand"><Mark size={20} stroke={8} /><span>{d.footer.by}</span></div>
-      <div>{d.footer.note}</div>
+      <div>{d.footer.note} <a href={trademarksPath(lang)}>{d.footer.trademarks}</a></div>
     </div>
   </footer>
 </Base>

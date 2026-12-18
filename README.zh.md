@@ -27,4 +27,4 @@ npm run build    # 产出到 dist/
 
 ## 许可
 
-代码与文档以 Apache-2.0 发布。“App X Shell” 名称和 logo 不在 Apache-2.0 授权范围内（见 Apache-2.0 第 6 条）。
+代码与文档以 Apache-2.0 发布。“App X Shell” 名称和 logo 不在 Apache-2.0 授权范围内（见 Apache-2.0 第 6 条），可以怎么用见[商标使用规则](TRADEMARKS.zh.md)。
