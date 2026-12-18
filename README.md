@@ -11,7 +11,7 @@ App X Shell 的官网与项目级内容：官网 xshell.app、交互与布局规
 
 ## 官网
 
-官网用 [Astro](https://astro.build) 搭建，源码在 `src/`，推到 `main` 后由 GitHub Actions 自动部署到 GitHub Pages：<https://appxshell.github.io/xshell.app/>。产品名称、颜色和域名都读自 `brand/products.json`。
+官网用 [Astro](https://astro.build) 搭建，源码在 `src/`，推到 `main` 后由 GitHub Actions（`.github/workflows/deploy.yml`）自动部署到 GitHub Pages，域名 <https://xshell.app>（见 `public/CNAME`）。产品名称、颜色和域名都读自 `brand/products.json`。
 
 ```sh
 npm install
@@ -19,7 +19,7 @@ npm run dev      # 本地预览
 npm run build    # 产出到 dist/
 ```
 
-需要 Node 22.23.4 或更高版本。以后把 xshell.app 域名指向 Pages 时，构建时设 `SITE_URL=https://xshell.app` 和 `BASE_PATH=/`。
+需要 Node 22.23.4 或更高版本。
 
 ## 许可
 
