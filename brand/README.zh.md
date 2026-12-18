@@ -34,6 +34,7 @@ DSH 的颜色取 DeepSeek 的品牌蓝，因为 DSH Shell 是 DeepSeek Harness �
 - `tools/gen.py`：生成脚本。`python3 brand/tools/gen.py brand/products.json brand/assets`
 - `tools/glyphs.json`、`tools/outline.py`：应用图标里字母的轮廓（Inter Bold，SIL OFL 1.1）和生成它的脚本，生成图标时不需要装字体。
 - `tokens.json`：颜色、字体、间距、圆角、标志尺寸。
+- `tools/social.py`、`assets/social/`：仓库在 GitHub 上的分享预览图（Social preview，1280×640 PNG）。`python3 brand/tools/social.py brand/products.json brand/assets/social [id ...]`，生成后在仓库 Settings → General → Social preview 里上传。
 - 章节：[命名](naming.md)、[标志与图标](logo.md)、[展示形式](display.md)、[新增一个壳](extend.md)、[路线图](../ROADMAP.md)。
 
 改颜色或加新壳，改 `products.json` 再重新生成，不要手改 SVG。

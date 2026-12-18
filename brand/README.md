@@ -34,6 +34,7 @@ DSH uses DeepSeek's brand blue because DSH Shell is a client for DeepSeek Harnes
 - `tools/gen.py`: the generator. `python3 brand/tools/gen.py brand/products.json brand/assets`
 - `tools/glyphs.json`, `tools/outline.py`: letter outlines used in app icons (Inter Bold, SIL OFL 1.1) and the script that makes them, so no font needs to be installed to generate icons.
 - `tokens.json`: colors, type, spacing, radii and mark sizes.
+- `tools/social.py`, `assets/social/`: GitHub social preview images (1280×640 PNG) for repositories. `python3 brand/tools/social.py brand/products.json brand/assets/social [id ...]`, then upload in the repository's Settings → General → Social preview.
 - Chapters (Chinese): [Naming](naming.md), [Mark and icons](logo.md), [Display forms](display.md), [Adding a shell](extend.md), [Roadmap](../ROADMAP.md).
 
 To change a color or add a shell, edit `products.json` and regenerate. Don't edit the SVGs by hand.
