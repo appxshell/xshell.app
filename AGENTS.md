@@ -15,6 +15,8 @@ Before changing anything, load the organization's skills: `npx skills add appxsh
 ## Working here
 
 - Every page exists in English and Chinese; a change to one is a change to both (`src/i18n/`).
+- `TRADEMARKS.md` and `TRADEMARKS.zh.md` are rendered as they are at `/trademarks/` and `/zh/trademarks/`; change both
+  together.
 - `brand/` is the source of truth for names, colors, and logos (`naming.md`, `tokens.json`, `products.json`); the
   site and other repositories take them from here.
 
@@ -25,4 +27,4 @@ Before changing anything, load the organization's skills: `npx skills add appxsh
 
 ## Where to read
 
-- [brand/README.md](brand/README.md), [ROADMAP.md](ROADMAP.md)
+- [brand/README.md](brand/README.md), [ROADMAP.md](ROADMAP.md), [TRADEMARKS.md](TRADEMARKS.md)

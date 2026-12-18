@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Mark from './Mark.astro';
+import { t, home, trademarksPath, type Lang } from '../i18n';
+// 规则只在仓库根目录写一份，这里原样渲染。
+import { Content as En } from '../../TRADEMARKS.md';
+import { Content as Zh } from '../../TRADEMARKS.zh.md';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t[lang];
+const other = d.switchTo;
+const Content = lang === 'en' ? En : Zh;
+---
+<Base lang={lang} title={d.trademarks.title} description={d.trademarks.description}>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href={home(lang)} aria-label={d.homeLabel}>
+          <Mark size={28} stroke={7.5} />
+          <span><b style="color:var(--ink)">App X</b> Shell</span>
+        </a>
+        <div class="links">
+          <a class="lang" href={trademarksPath(other)} hreflang={other === 'zh' ? 'zh-CN' : 'en'} lang={other === 'zh' ? 'zh-CN' : 'en'}>{d.switchLabel}</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <article class="wrap legal">
+      <Content />
+    </article>
+  </main>
+</Base>
+

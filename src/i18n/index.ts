@@ -6,6 +6,8 @@ export const htmlLang: Record<Lang, string> = { en: 'en', zh: 'zh-CN' };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 /** 某个语言的首页路径。 */
 export const home = (lang: Lang) => (lang === 'en' ? `${base}/` : `${base}/zh/`);
+/** 某个语言的商标规则页路径。 */
+export const trademarksPath = (lang: Lang) => `${home(lang)}trademarks/`;
 
 type Shell = { desc: string; status: string };
 type Item = [string, string];
@@ -25,7 +27,8 @@ export type Dict = {
   platforms: { label: string; h2: string; sub: string; items: Item[] };
   stack: { label: string; h2: string; sub: string; shells: string; link: string; ui: string; nsh: string };
   roadmap: { label: string; h2: string; sub: string; items: Stage[] };
-  footer: { by: string; note: string };
+  footer: { by: string; note: string; trademarks: string };
+  trademarks: { title: string; description: string };
 };
 
 export const t: Record<Lang, Dict> = {
@@ -112,6 +115,11 @@ export const t: Record<Lang, Dict> = {
     footer: {
       by: 'Made by App X Shell · Apache-2.0',
       note: 'DSH Shell is built on DeepSeek Harness and is not an official DeepSeek product.',
+      trademarks: 'Trademarks',
+    },
+    trademarks: {
+      title: 'Trademark guidelines · App X Shell',
+      description: 'How the App X Shell names and logos can be used, and how a fork renames itself.',
     },
   },
   zh: {
@@ -186,6 +194,14 @@ export const t: Record<Lang, Dict> = {
         { k: '阶段 3', h: '扩展与社区', p: '可选同步、更多的壳，开放外部贡献。' },
       ],
     },
-    footer: { by: 'App X Shell 出品 · Apache-2.0', note: 'DSH Shell 基于 DeepSeek Harness 构建，不是 DeepSeek 官方产品。' },
+    footer: {
+      by: 'App X Shell 出品 · Apache-2.0',
+      note: 'DSH Shell 基于 DeepSeek Harness 构建，不是 DeepSeek 官方产品。',
+      trademarks: '商标规则',
+    },
+    trademarks: {
+      title: '商标使用规则 · App X Shell',
+      description: 'App X Shell 的名称和标志可以怎么用，fork 要怎么改名。',
+    },
   },
 };

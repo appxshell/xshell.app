@@ -24,6 +24,6 @@
 
 ## 母品牌
 
-- 全称 **App X Shell**。正文第一次出现写全称，之后可以写 X Shell。
-- 不要写成 “Xshell”、“XShell” 或 “AppXShell”。Xshell 是另一家公司的终端软件名。
+- 全称 **App X Shell**，每次都写全称，不简写成 “X Shell”。
+- 不要写成 “Xshell”、“XShell” 或 “AppXShell”。Xshell 是 NetSarang 的注册商标（终端软件）；名称和标志的对外使用规则见 [TRADEMARKS.zh.md](../TRADEMARKS.zh.md)。
 - 背书写法：产品页脚写“App X Shell 出品”，英文 “An App X Shell app”。

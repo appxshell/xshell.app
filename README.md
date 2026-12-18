@@ -27,4 +27,4 @@ Requires Node 22.23.4 or later.
 
 ## License
 
-Code and docs are released under Apache-2.0. The "App X Shell" name and logo are not licensed under Apache-2.0 (see section 6 of Apache-2.0).
+Code and docs are released under Apache-2.0. The "App X Shell" name and logo are not licensed under Apache-2.0 (see section 6 of Apache-2.0); how you may use them is in the [trademark guidelines](TRADEMARKS.md).
