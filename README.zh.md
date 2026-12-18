@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-![xshell.app](docs/social-preview.png)
+![App X Shell](docs/social-preview.png)
 
 App X Shell 的官网与项目级内容：官网 xshell.app、交互与布局规范、路线图、品牌资源（logo、字标）、提案，以及许可与商标说明。
 

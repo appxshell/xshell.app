@@ -2,7 +2,7 @@
 
 English | [简体中文](README.zh.md)
 
-![xshell.app](docs/social-preview.png)
+![App X Shell](docs/social-preview.png)
 
 The website and project-level content of App X Shell: the xshell.app website, interaction and layout guidelines, the roadmap, brand assets (logo, wordmarks), proposals, and license and trademark notes.
 
