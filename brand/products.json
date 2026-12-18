@@ -1,0 +1,32 @@
+{
+  "version": 0,
+  "ink": {"light": "#14161B", "dark": "#F5F4F0"},
+  "paper": {"light": "#F5F4F0", "dark": "#14161B"},
+  "secondary": {"light": "#5A5F69", "dark": "#A3A8B2"},
+  "reserved_colors": [
+    {"name": "玫红", "light": "#D63F7A", "dark": "#FF7BAE"},
+    {"name": "草绿", "light": "#4F8F1A", "dark": "#93D14F"},
+    {"name": "石板", "light": "#56677D", "dark": "#9AAABD"}
+  ],
+  "products": [
+    {"id": "xshell", "kind": "master", "name": "App X", "wordmark": "App X Shell", "status": "母品牌",
+     "color": {"name": "品牌橙", "light": "#E8592B", "dark": "#FF8A5C"}, "glyph": null,
+     "domain": "xshell.app", "repo": "xshell.app"},
+    {"id": "dsh", "kind": "shell", "name": "dsh", "wordmark": "dsh Shell", "status": "首发",
+     "color": {"name": "信号蓝", "light": "#2F6FEB", "dark": "#6EA0FF"}, "glyph": "dot",
+     "glyph_meaning": "实心圆点：一次对话、一个正在工作的助手",
+     "domain": "dsh.xshell.app", "repo": "dsh-shell"},
+    {"id": "link", "kind": "shell", "name": "Link", "wordmark": "Link Shell", "status": "连接层，与 dsh 并行",
+     "color": {"name": "连接青", "light": "#0C9182", "dark": "#3DD6C3"}, "glyph": "link",
+     "glyph_meaning": "两点一线：两台设备连在一起",
+     "domain": "link.xshell.app", "repo": "link-shell"},
+    {"id": "browser", "kind": "shell", "name": "Browser", "wordmark": "Browser Shell", "status": "候选",
+     "color": {"name": "窗口紫", "light": "#7A52E0", "dark": "#A98BFF"}, "glyph": "window",
+     "glyph_meaning": "空心方框：一个窗口",
+     "domain": "browser.xshell.app", "repo": "browser-shell"},
+    {"id": "notes", "kind": "shell", "name": "Notes", "wordmark": "Notes Shell", "status": "候选",
+     "color": {"name": "纸页琥珀", "light": "#B07206", "dark": "#F2B43C"}, "glyph": "lines",
+     "glyph_meaning": "三条短线：一页文字",
+     "domain": "notes.xshell.app", "repo": "notes-shell"}
+  ]
+}

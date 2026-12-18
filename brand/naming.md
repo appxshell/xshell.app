@@ -1,0 +1,28 @@
+# 命名
+
+## 产品名
+
+- 格式固定为 **`<名称> Shell`**：一个名称、一个空格、首字母大写的 Shell。
+- 名称保留产品自己的大小写：`dsh Shell`（小写，跟命令行一致）、`Link Shell`、`Browser Shell`。
+- 名称用一个词，最好是用户本来就这么叫的东西。不用 “X”、不用 “App”，这两个属于母品牌。
+- 中文语境里也写英文原名，不翻译成“dsh 壳”。需要解释时写“dsh Shell，DeepSeek Harness 的全端客户端”。
+- 名称里不放第三方商标的全名；需要说明来源时写在副标题里。
+
+## 各处的写法
+
+| 用在哪 | 规则 | 例子（dsh） |
+|---|---|---|
+| 产品名 | `<名称> Shell` | dsh Shell |
+| 站点 | `<id>.xshell.app` | dsh.xshell.app |
+| 仓库 | `appxshell/<id>-shell` | appxshell/dsh-shell |
+| 包名 | `@appxshell/<id>` | @appxshell/dsh |
+| 应用标识 | `app.xshell.<id>` | app.xshell.dsh |
+| 资源文件 | `<id>-mark.svg`、`<id>-lockup.svg`、`<id>-icon.svg`，深色加 `-dark` | dsh-icon-dark.svg |
+
+`<id>` 是名称的全小写形式，只用 a 到 z 和数字。
+
+## 母品牌
+
+- 全称 **App X Shell**。正文第一次出现写全称，之后可以写 X Shell。
+- 不要写成 “Xshell”、“XShell” 或 “AppXShell”。Xshell 是另一家公司的终端软件名。
+- 背书写法：产品页脚写“App X Shell 出品”，英文 “An App X Shell app”。
