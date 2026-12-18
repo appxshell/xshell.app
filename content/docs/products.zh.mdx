@@ -1,0 +1,29 @@
+---
+title: 产品
+description: 有哪些壳，各做什么，现在进展到哪。
+---
+
+每个壳有自己的仓库、自己的站点和自己的颜色。名称一律写成 `<名称> Shell`。
+
+| 产品 | 做什么 | 状态 |
+| --- | --- | --- |
+| [DSH Shell](https://github.com/appxshell/dsh-shell) | 把 DeepSeek Harness 的网页能力带到每一台设备，手机、电脑和浏览器同一套用法。 | 首发，开发中 |
+| [Link Shell](https://github.com/appxshell/link-shell) | 设备之间直接连通，连不上时走中继。只要有一台电脑或服务器在线，所有设备都能互通，也可以自己部署。 | 和 DSH Shell 并行 |
+| Browser Shell | 跨端的浏览器壳，还在评估，第二个壳从它和 Notes Shell 中选。 | 候选 |
+| Notes Shell | 各端一致的笔记壳，还在评估。 | 候选 |
+
+每个壳的站点是 `<id>.xshell.app`，比如 `dsh.xshell.app`。DSH Shell 和 Link Shell 的名字链接到各自的仓库。
+
+<Callout>
+  DSH Shell 基于 DeepSeek Harness 构建，不是 DeepSeek 官方产品。
+</Callout>
+
+## 共用的部分
+
+每个壳只写自己那部分，底下是共用的三层：
+
+- **Link Shell**：基于 iroh 的设备直连，打洞失败时走公共中继，也能自己部署中继。
+- **ui.xshell**（[appxshell/ui](https://github.com/appxshell/ui)）：界面组件和应用模板，由 shadcn-nsh 迁移而来，主题和自定义都在这一层。
+- **NSH**：原生窗口、更新、导航和系统能力。
+
+完整计划见[路线图](https://github.com/appxshell/xshell.app/blob/main/ROADMAP.md)。

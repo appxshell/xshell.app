@@ -1,0 +1,105 @@
+---
+title: Docs sites
+description: How a project builds a docs site that looks like this one.
+---
+
+Every project's docs site is built with [Fumadocs](https://www.fumadocs.dev/docs/astro) on Astro and styled by one
+shared package, `@appxshell/docs-theme`. The package holds the look; each project writes only its own pages. Where a
+project keeps its docs is set in
+[CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md).
+
+## What the theme gives you
+
+- **Colors and type from the brand**: paper background, ink text, thin lines, light and dark. The values are generated
+  from `brand/tokens.json`, so a brand change reaches every docs site.
+- **Your product color, only as a graphic**: the right shell of the mark and the bar beside the current page. Product
+  colors are never used for small text.
+- **The wordmark** in the navigation (`DSH Shell Docs`), a link back to xshell.app, and the GitHub repository.
+- **The site footer** from xshell.app, with room for a line your product must show.
+- **Chinese for the Fumadocs interface** (search, page actions, table of contents and so on).
+
+## Set up a project
+
+<Steps>
+<Step>
+
+### Start from the Astro template
+
+Inside the project's `website/` folder:
+
+```bash
+npm create fumadocs-app@latest -- --template astro
+```
+
+</Step>
+<Step>
+
+### Add the theme
+
+Install `@appxshell/docs-theme`, then replace the Fumadocs color imports in the site's CSS:
+
+```css title="src/styles/global.css"
+@import 'tailwindcss';
+@import '@appxshell/docs-theme/theme.css';
+```
+
+</Step>
+<Step>
+
+### Set the product
+
+Put the product id from `brand/products.json` on the page's `<html>` element, and use the shared layout options:
+
+```astro title="src/layouts/Layout.astro"
+<html lang={lang} data-shell="dsh">
+```
+
+```tsx title="src/lib/layout.shared.tsx"
+import { xshellLayout } from '@appxshell/docs-theme';
+
+export function baseOptions(lang: 'en' | 'zh' = 'en') {
+  return xshellLayout({ shell: 'dsh', lang });
+}
+```
+
+Leave `shell` and `data-shell` out for a site that belongs to the parent brand, such as ui.xshell, and pass
+`name` to show its own name next to the mark.
+
+</Step>
+<Step>
+
+### Add Chinese
+
+Follow [Fumadocs internationalization](https://www.fumadocs.dev/docs/astro/internationalization) with `en` and `zh`
+(English without a prefix), and add the theme's translations:
+
+```ts title="src/lib/layout.shared.tsx"
+import { uiTranslations } from 'fumadocs-ui/i18n';
+import { zhTranslations } from '@appxshell/docs-theme';
+
+export const translations = i18n.translations().extend(uiTranslations()).preset('zh', zhTranslations);
+```
+
+Write each page twice: `page.mdx` in English and `page.zh.mdx` in Chinese.
+
+</Step>
+<Step>
+
+### Add the footer
+
+Pass the theme's footer to the page, so it sits under the previous and next links:
+
+```tsx title="src/components/docs.tsx"
+<DocsPage toc={toc} footer={{ children: <Footer lang={lang} /> }}>
+```
+
+DSH Shell passes its disclaimer as `note`.
+
+</Step>
+</Steps>
+
+## Where the theme lives
+
+The theme is in [`packages/docs-theme`](https://github.com/appxshell/xshell.app/tree/main/packages/docs-theme) in the
+xshell.app repository, and this site uses it directly. It is not published to npm yet, so other repositories can't
+install it until it is.

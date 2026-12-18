@@ -8,6 +8,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const home = (lang: Lang) => (lang === 'en' ? `${base}/` : `${base}/zh/`);
 /** 某个语言的商标规则页路径。 */
 export const trademarksPath = (lang: Lang) => `${home(lang)}trademarks/`;
+/** 某个语言的文档首页路径（Fumadocs，见 src/docs）。 */
+export const docsPath = (lang: Lang) => `${home(lang)}docs`;
 
 type Shell = { desc: string; status: string };
 type Item = [string, string];
@@ -19,7 +21,7 @@ export type Dict = {
   homeLabel: string;
   switchLabel: string;
   switchTo: Lang;
-  nav: { products: string; principles: string; platforms: string; stack: string; roadmap: string };
+  nav: { products: string; principles: string; platforms: string; stack: string; roadmap: string; docs: string };
   hero: { eyebrow: string; h1: string; lead: string; primary: string; secondary: string };
   products: { label: string; h2: string; sub: string };
   shells: Record<string, Shell>;
@@ -39,7 +41,7 @@ export const t: Record<Lang, Dict> = {
     homeLabel: 'App X Shell home',
     switchLabel: '中文',
     switchTo: 'zh',
-    nav: { products: 'Products', principles: 'Principles', platforms: 'Platforms', stack: 'Stack', roadmap: 'Roadmap' },
+    nav: { products: 'Products', principles: 'Principles', platforms: 'Platforms', stack: 'Stack', roadmap: 'Roadmap', docs: 'Docs' },
     hero: {
       eyebrow: 'xshell.app · Open source · Apache-2.0',
       h1: 'Native, easy-to-use shells for the apps you use.',
@@ -128,7 +130,7 @@ export const t: Record<Lang, Dict> = {
     homeLabel: 'App X Shell 首页',
     switchLabel: 'English',
     switchTo: 'en',
-    nav: { products: '产品', principles: '原则', platforms: '平台', stack: '结构', roadmap: '路线' },
+    nav: { products: '产品', principles: '原则', platforms: '平台', stack: '结构', roadmap: '路线', docs: '文档' },
     hero: {
       eyebrow: 'xshell.app · 开源 · Apache-2.0',
       h1: '给常用应用做原生、好用的壳。',
