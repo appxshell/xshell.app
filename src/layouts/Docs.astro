@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../docs/docs.css';
+import { palette } from '../data/site';
 
 interface Props {
   lang: string;
@@ -17,6 +18,8 @@ const fullTitle = lang === 'zh' ? `${title} · App X Shell 文档` : `${title} �
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={palette.paper.light} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={palette.paper.dark} media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <title>{fullTitle}</title>
