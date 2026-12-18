@@ -1,32 +1,28 @@
 {
-  "version": 0,
+  "version": 1,
   "ink": {"light": "#14161B", "dark": "#F5F4F0"},
   "paper": {"light": "#F5F4F0", "dark": "#14161B"},
   "secondary": {"light": "#5A5F69", "dark": "#A3A8B2"},
+  "neutral": {"name": "中性灰", "light": "#7C818B", "dark": "#8E939C"},
   "reserved_colors": [
-    {"name": "玫红", "light": "#D63F7A", "dark": "#FF7BAE"},
-    {"name": "草绿", "light": "#4F8F1A", "dark": "#93D14F"},
-    {"name": "石板", "light": "#56677D", "dark": "#9AAABD"}
+    {"name": "玫红", "light": {"top": "#E0457F", "bottom": "#A8308F"}, "dark": {"top": "#FF7FAE", "bottom": "#D77BD6"}},
+    {"name": "草绿", "light": {"top": "#5A961C", "bottom": "#1F8F5A"}, "dark": {"top": "#A2D65A", "bottom": "#5BCB8E"}}
   ],
   "products": [
     {"id": "xshell", "kind": "master", "name": "App X", "wordmark": "App X Shell", "status": "母品牌",
-     "color": {"name": "品牌橙", "light": "#E8592B", "dark": "#FF8A5C"}, "glyph": null,
+     "color": {"name": "黑白灰"},
      "domain": "xshell.app", "repo": "xshell.app"},
     {"id": "dsh", "kind": "shell", "name": "dsh", "wordmark": "dsh Shell", "status": "首发",
-     "color": {"name": "信号蓝", "light": "#2F6FEB", "dark": "#6EA0FF"}, "glyph": "dot",
-     "glyph_meaning": "实心圆点：一次对话、一个正在工作的助手",
+     "color": {"name": "天蓝到靛蓝", "light": {"top": "#1E8BE8", "bottom": "#4B47E0"}, "dark": {"top": "#5FB4FF", "bottom": "#8A86FF"}},
      "domain": "dsh.xshell.app", "repo": "dsh-shell"},
     {"id": "link", "kind": "shell", "name": "Link", "wordmark": "Link Shell", "status": "连接层，与 dsh 并行",
-     "color": {"name": "连接青", "light": "#0C9182", "dark": "#3DD6C3"}, "glyph": "link",
-     "glyph_meaning": "两点一线：两台设备连在一起",
+     "color": {"name": "翠绿到湖蓝", "light": {"top": "#0E9C70", "bottom": "#0A7FA3"}, "dark": {"top": "#3FD3A2", "bottom": "#3CB8DA"}},
      "domain": "link.xshell.app", "repo": "link-shell"},
     {"id": "browser", "kind": "shell", "name": "Browser", "wordmark": "Browser Shell", "status": "候选",
-     "color": {"name": "窗口紫", "light": "#7A52E0", "dark": "#A98BFF"}, "glyph": "window",
-     "glyph_meaning": "空心方框：一个窗口",
+     "color": {"name": "品紫到蓝紫", "light": {"top": "#B044D0", "bottom": "#6447E3"}, "dark": {"top": "#D785F2", "bottom": "#9D89FF"}},
      "domain": "browser.xshell.app", "repo": "browser-shell"},
     {"id": "notes", "kind": "shell", "name": "Notes", "wordmark": "Notes Shell", "status": "候选",
-     "color": {"name": "纸页琥珀", "light": "#B07206", "dark": "#F2B43C"}, "glyph": "lines",
-     "glyph_meaning": "三条短线：一页文字",
+     "color": {"name": "琥珀到朱橙", "light": {"top": "#BF7A00", "bottom": "#D9541A"}, "dark": {"top": "#F5B83D", "bottom": "#FF8A57"}},
      "domain": "notes.xshell.app", "repo": "notes-shell"}
   ]
 }
