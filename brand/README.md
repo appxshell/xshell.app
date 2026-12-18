@@ -43,6 +43,7 @@ To change a color or add a shell, edit `products.json` and regenerate. Don't edi
 
 - Only one product color appears in a view, together with black, white and gray. Parent-brand places (the xshell.app homepage, the organization profile) use only black, white and gray; product colors appear only on each shell's own mark.
 - Product colors are for graphics only: marks, icons, and the thin accent bar on sites. Body text uses `ink`, secondary text uses `ink-muted`.
+- Inside an app, a shell's product color is its accent color under ui.xshell's brand theme: filled buttons, switches, selection and focus. Under a platform theme (Apple, WinUI, Material) the accent follows the system instead. Where the accent would set text, ui.xshell adjusts it until it passes its contrast checks, so the product color itself still never sets small text.
 - In light mode every product color reaches at least 3.5:1 as a graphic on `paper`, but none reaches 4.5:1, so don't use them for small text; use `ink` for text.
 - Dark mode uses each color's dark value, and the left shell turns light (the dark value of `ink`).
 
@@ -51,12 +52,12 @@ To change a color or add a shell, edit `products.json` and regenerate. Don't edi
 | Part | Where it applies | Where it doesn't |
 |---|---|---|
 | Mark, lockup, app icons | Everywhere: apps, website, repositories, stores, docs | Unchanged |
-| Product colors, `neutral` | Marks and icons; the accent bar on the website and product sites | Accent colors inside apps come from ui.xshell and the system |
+| Product colors, `neutral` | Marks and icons; the accent bar on the website and product sites; the accent color inside each shell's app under ui.xshell's brand theme | Under platform themes, accent colors inside apps follow the system |
 | Type and sizes (the `text` group) | The xshell.app website, `<id>.xshell.app` product sites, README headers, launch images, slides and other brand material | Not inside apps |
 | Wordmark sizes (the `wordmark` group) | The text in lockups, the same everywhere | Unchanged |
-| Spacing, radii | Cards and headers on the website and product sites; `radius-icon` for app icons that draw their own corners | Spacing and radii inside apps come from ui.xshell |
+| Spacing, radii | Cards and headers on the website and product sites; `radius-icon` for app icons that draw their own corners; spacing and radii inside apps under ui.xshell's brand theme | Under platform themes, spacing and radii inside apps come from the platform theme |
 
-Type inside apps follows each platform's system font (SF on iOS, Segoe UI on Windows, Roboto on Android and so on), as defined by ui.xshell. ui.xshell may later base a built-in style on the website sizes here, but the two are not tied.
+Type inside apps follows each platform's system font (SF on iOS, Segoe UI on Windows, Roboto on Android and so on), as defined by ui.xshell. ui.xshell's brand theme takes its colors, radii and spacing from these tokens; type sizes inside apps stay ui.xshell's own type scale.
 
 ## Typeface
 
