@@ -20,16 +20,17 @@ App X Shell 给常用应用做原生、好用的壳。母品牌只有一个，�
 | 母品牌 | App X Shell | 黑白灰：左壳 `ink`，右壳 `neutral` | xshell.app | appxshell/xshell.app | 已定 |
 | DSH | DSH Shell | `dsh` DeepSeek 蓝 #4D6BFE | dsh.xshell.app | appxshell/dsh-shell | 首发 |
 | Link | Link Shell | `link` 连接青 | link.xshell.app | appxshell/link-shell | 与 DSH 并行 |
-| Browser | Browser Shell | `browser` 玫红 | browser.xshell.app | 排到再建 | 候选 |
+| Browser | Browser Shell | `browser` 极速蓝 | browser.xshell.app | 排到再建 | 候选 |
 | Notes | Notes Shell | `notes` 纸页琥珀 | notes.xshell.app | 排到再建 | 候选 |
 
 DSH 的颜色取 DeepSeek 的品牌蓝，因为 DSH Shell 是 DeepSeek Harness 的客户端。标志本身不放 DeepSeek 的鲸鱼或其他标志。`ui.xshell` 是组件库，不是一个壳：它只用母品牌的标志加文字名，不分配产品色。
 
 ## 文件
 
-- `assets/`：所有标志、字标组合、应用图标，浅色和深色各一套（`<id>-mark`、`<id>-lockup`、`<id>-icon`、`<id>-icon-small`，深色加 `-dark`）。
+- `assets/`：所有标志、字标组合、应用图标，浅色和深色各一套（`<id>-mark`、`<id>-lockup`、`<id>-icon`、`<id>-icon-small`、`<id>-app-capsule`、`<id>-app-element`，深色加 `-dark`）。
 - `products.json`：产品登记表，名称、产品色、域名、仓库都在这里。
 - `tools/gen.py`：生成脚本。`python3 brand/tools/gen.py brand/products.json brand/assets`
+- `tools/glyphs.json`、`tools/outline.py`：应用图标里字母的轮廓（Inter Bold，SIL OFL 1.1）和生成它的脚本，生成图标时不需要装字体。
 - `tokens.json`：颜色、字体、间距、圆角、标志尺寸。
 - 章节：[命名](naming.md)、[标志与图标](logo.md)、[展示形式](display.md)、[新增一个壳](extend.md)、[路线图](../ROADMAP.md)。
 

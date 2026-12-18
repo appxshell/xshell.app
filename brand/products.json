@@ -1,28 +1,16 @@
 {
-  "version": 2,
+  "version": 3,
   "ink": {"light": "#14161B", "dark": "#F5F4F0"},
   "paper": {"light": "#F5F4F0", "dark": "#14161B"},
   "secondary": {"light": "#5A5F69", "dark": "#A3A8B2"},
   "neutral": {"name": "中性灰", "light": "#7C818B", "dark": "#8E939C"},
-  "reserved_colors": [
-    {"name": "葡萄紫", "light": "#7A52E0", "dark": "#A98BFF"},
-    {"name": "草绿", "light": "#4F8F1A", "dark": "#93D14F"}
-  ],
+  "reserved_colors": [{"name": "葡萄紫", "light": "#7A52E0", "dark": "#A98BFF"}, {"name": "草绿", "light": "#4F8F1A", "dark": "#93D14F"}],
+  "app_icon": {"tile": {"light": "#FFFFFF", "dark": "#14161B"}},
   "products": [
-    {"id": "xshell", "kind": "master", "name": "App X", "wordmark": "App X Shell", "status": "母品牌",
-     "color": {"name": "黑白灰"},
-     "domain": "xshell.app", "repo": "xshell.app"},
-    {"id": "dsh", "kind": "shell", "name": "DSH", "wordmark": "DSH Shell", "status": "首发",
-     "color": {"name": "DeepSeek 蓝", "light": "#4D6BFE", "dark": "#7B93FF", "source": "DeepSeek 的品牌蓝"},
-     "domain": "dsh.xshell.app", "repo": "dsh-shell"},
-    {"id": "link", "kind": "shell", "name": "Link", "wordmark": "Link Shell", "status": "连接层，与 DSH 并行",
-     "color": {"name": "连接青", "light": "#0C9182", "dark": "#3DD6C3"},
-     "domain": "link.xshell.app", "repo": "link-shell"},
-    {"id": "browser", "kind": "shell", "name": "Browser", "wordmark": "Browser Shell", "status": "候选",
-     "color": {"name": "玫红", "light": "#D63F7A", "dark": "#FF7BAE"},
-     "domain": "browser.xshell.app", "repo": "browser-shell"},
-    {"id": "notes", "kind": "shell", "name": "Notes", "wordmark": "Notes Shell", "status": "候选",
-     "color": {"name": "纸页琥珀", "light": "#B07206", "dark": "#F2B43C"},
-     "domain": "notes.xshell.app", "repo": "notes-shell"}
+    {"id": "xshell", "kind": "master", "name": "App X", "wordmark": "App X Shell", "status": "母品牌", "color": {"name": "黑白灰"}, "domain": "xshell.app", "repo": "xshell.app"},
+    {"id": "dsh", "kind": "shell", "name": "DSH", "wordmark": "DSH Shell", "status": "首发", "color": {"name": "DeepSeek 蓝", "light": "#4D6BFE", "dark": "#7B93FF", "source": "DeepSeek 的品牌蓝"}, "domain": "dsh.xshell.app", "repo": "dsh-shell", "initial": "D", "symbol": "Ds"},
+    {"id": "link", "kind": "shell", "name": "Link", "wordmark": "Link Shell", "status": "连接层，与 DSH 并行", "color": {"name": "连接青", "light": "#0C9182", "dark": "#3DD6C3"}, "domain": "link.xshell.app", "repo": "link-shell", "initial": "L", "symbol": "Lk"},
+    {"id": "browser", "kind": "shell", "name": "Browser", "wordmark": "Browser Shell", "status": "候选", "color": {"name": "极速蓝", "light": "#0284C7", "dark": "#38BDF8"}, "domain": "browser.xshell.app", "repo": "browser-shell", "initial": "B", "symbol": "Br"},
+    {"id": "notes", "kind": "shell", "name": "Notes", "wordmark": "Notes Shell", "status": "候选", "color": {"name": "纸页琥珀", "light": "#B07206", "dark": "#F2B43C"}, "domain": "notes.xshell.app", "repo": "notes-shell", "initial": "N", "symbol": "Nt"}
   ]
 }

@@ -4,7 +4,12 @@
 规则见 brand/README.md：
 - 左壳永远是墨色（ink）。
 - 右壳换色：母品牌用中性灰（整体只有黑白灰），每个壳用自己的一种纯色。
-- 不用渐变，标志中间不放任何符号。"""
+- 不用渐变，标志中间不放任何符号。
+应用图标有三种样式，用户可以在应用里自己换：
+- 字母胶囊 `<id>-app-capsule`（默认）：白底，墨色胶囊，左边首字母，右边一颗产品色的灯。
+- 元素字块 `<id>-app-element`（内置可选）：白底，两字母代号，下面一条产品色。
+- 彩色 X `<id>-icon`（内置可选，也是官网和品牌用的图标）：两壳标志。
+字母用 glyphs.json 里的轮廓（outline.py 生成），不依赖字体。"""
 import json, sys, os
 
 FONT = "-apple-system, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif"
@@ -31,9 +36,33 @@ def text_width(s, fs, bold):
         else: w += 0.56 if bold else 0.52
     return w * fs
 
+def glyph_run(G, s, cx, base, fs, fill, ls=0.0):
+    """把一串字母按轮廓排好，水平居中在 cx，基线在 base。"""
+    k = fs / G["unitsPerEm"]
+    total = sum(G["glyphs"][ch]["adv"] for ch in s) * k + ls * (len(s) - 1)
+    x, parts = cx - total / 2, []
+    for ch in s:
+        g = G["glyphs"][ch]
+        parts.append(f'<path transform="translate({x:.3f} {base}) scale({k:.6f} {-k:.6f})" d="{g["d"]}"/>')
+        x += g["adv"] * k + ls
+    return f'<g fill="{fill}">' + "".join(parts) + "</g>"
+
+def app_icons(reg, G, p, mode):
+    tile = reg["app_icon"]["tile"][mode]
+    ink = reg["ink"][mode]
+    col = p["color"][mode]
+    bg = f'<rect width="64" height="64" fill="{tile}"/>'
+    capsule = (bg + f'<rect x="9" y="20" width="46" height="24" rx="12" fill="{ink}"/>'
+               + glyph_run(G, p["initial"], 22, 38.6, 17, tile)
+               + f'<circle cx="43" cy="32" r="4.2" fill="{col}"/>')
+    element = (bg + glyph_run(G, p["symbol"], 32, 39, 24, ink, ls=-0.6)
+               + f'<rect x="20" y="46" width="24" height="3.4" rx="1.7" fill="{col}"/>')
+    return capsule, element
+
 def build(reg, out):
     os.makedirs(out, exist_ok=True)
     files = {}
+    G = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "glyphs.json")))
     for p in reg["products"]:
         for mode in ("light", "dark"):
             ink, paper, sec = reg["ink"][mode], reg["paper"][mode], reg["secondary"][mode]
@@ -57,6 +86,11 @@ def build(reg, out):
             files[f'{p["id"]}-icon{sfx}.svg'] = svg(64, 64, bg + mark(ink, right, stroke=6.5), p["wordmark"] + " 应用图标")
             # 小图标（32px 以下）：线条加粗
             files[f'{p["id"]}-icon-small{sfx}.svg'] = svg(64, 64, bg + mark(ink, right, stroke=7.5), p["wordmark"] + " 小图标")
+            # 字母胶囊（默认应用图标）和元素字块（内置可选）：只给各个壳，母品牌只用两壳标志
+            if p["kind"] != "master":
+                cap, ele = app_icons(reg, G, p, mode)
+                files[f'{p["id"]}-app-capsule{sfx}.svg'] = svg(64, 64, cap, p["wordmark"] + " 应用图标")
+                files[f'{p["id"]}-app-element{sfx}.svg'] = svg(64, 64, ele, p["wordmark"] + " 应用图标（元素字块）")
     for n, s in files.items():
         with open(os.path.join(out, n), "w") as f:
             f.write(s)
