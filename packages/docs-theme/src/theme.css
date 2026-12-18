@@ -94,6 +94,7 @@
 
 @layer base {
   html {
+    background-color: var(--color-fd-background);
     -webkit-font-smoothing: antialiased;
     scrollbar-gutter: stable;
   }
@@ -102,6 +103,15 @@
     margin-right: 0px !important;
     --removed-body-scroll-bar-size: 0px !important;
   }
+}
+
+/*
+ * The phone header stays opaque once the page scrolls. Fumadocs makes it 80% background with a blur; iOS Safari only
+ * carries an opaque sticky header's color up into the status bar, so with the translucent one the text scrolling
+ * underneath showed above the header.
+ */
+#nd-subnav[data-transparent='false'] {
+  background-color: var(--color-fd-background);
 }
 
 /* Headings set like xshell.app: weight 650, tighter letter spacing. */
