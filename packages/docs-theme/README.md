@@ -12,7 +12,7 @@ How a project uses it is written up at [xshell.app/docs/docs-sites](https://xshe
 
 | File | What it does |
 | --- | --- |
-| `src/theme.css` | Fumadocs colors, fonts and a few details, all from the brand tokens. Import it after `tailwindcss`. |
+| `src/theme.css` | Every Fumadocs color (surfaces, sidebar, callouts, diffs), fonts and a few details, all from the brand tokens. Import it after `tailwindcss`. |
 | `src/tokens.css` | Brand colors as `--xs-*` variables, light and dark, and `--xs-accent` per `data-shell`. Generated. |
 | `src/products.ts` | Product ids, names and repositories. Generated. |
 | `src/layout.tsx` | `xshellLayout()`: wordmark, link to xshell.app and GitHub for `DocsLayout`. |
