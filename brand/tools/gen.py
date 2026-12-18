@@ -8,7 +8,8 @@
 应用图标有三种样式，用户可以在应用里自己换：
 - 字母胶囊 `<id>-app-capsule`（默认）：白底，墨色胶囊，左边首字母，右边一颗产品色的灯。
 - 元素字块 `<id>-app-element`（内置可选）：白底，两字母代号，下面一条产品色。
-- 彩色 X `<id>-icon`（内置可选，也是官网和品牌用的图标）：两壳标志。
+- 彩色 X `<id>-icon`（内置可选，也是官网和品牌用的图标）：两壳标志，缩在中间留白。
+应用图标都是浅底：深色模式不用黑底，只把白底调暗（app_icon.tile.dark），字和颜色不变。
 字母用 glyphs.json 里的轮廓（outline.py 生成），不依赖字体。"""
 import json, sys, os
 
@@ -47,10 +48,23 @@ def glyph_run(G, s, cx, base, fs, fill, ls=0.0):
         x += g["adv"] * k + ls
     return f'<g fill="{fill}">' + "".join(parts) + "</g>"
 
-def app_icons(reg, G, p, mode):
+def icon_colors(reg, p, mode):
+    """应用图标永远是浅底深字：深色模式只把白底调暗，不换成黑底，字和颜色都用浅色模式的值。"""
     tile = reg["app_icon"]["tile"][mode]
-    ink = reg["ink"][mode]
-    col = p["color"][mode]
+    ink = reg["ink"]["light"]
+    col = reg["neutral"]["light"] if p["kind"] == "master" else p["color"]["light"]
+    return tile, ink, col
+
+def x_icon(reg, p, mode, small=False):
+    """彩色 X 图标：两壳缩到方格中间，四周留白。"""
+    tile, ink, col = icon_colors(reg, p, mode)
+    a = reg["app_icon"]["mark_scale"]["small" if small else "regular"]
+    sw = reg["app_icon"]["mark_stroke"]["small" if small else "regular"]
+    return (f'<rect width="64" height="64" fill="{tile}"/>'
+            f'<g transform="translate(32 32) scale({a}) translate(-32 -32)">{mark(ink, col, stroke=sw)}</g>')
+
+def app_icons(reg, G, p, mode):
+    tile, ink, col = icon_colors(reg, p, mode)
     bg = f'<rect width="64" height="64" fill="{tile}"/>'
     capsule = (bg + f'<rect x="9" y="20" width="46" height="24" rx="12" fill="{ink}"/>'
                + glyph_run(G, p["initial"], 22, 38.6, 17, tile)
@@ -82,10 +96,10 @@ def build(reg, out):
                     f'<tspan font-weight="400" fill="{sec}">{rest}</tspan></text>')
             files[f'{p["id"]}-lockup{sfx}.svg'] = svg(W, 64, body, p["wordmark"])
             # 应用图标：满版方形底，系统自己加圆角或遮罩
-            bg = f'<rect width="64" height="64" fill="{paper}"/>'
-            files[f'{p["id"]}-icon{sfx}.svg'] = svg(64, 64, bg + mark(ink, right, stroke=6.5), p["wordmark"] + " 应用图标")
-            # 小图标（32px 以下）：线条加粗
-            files[f'{p["id"]}-icon-small{sfx}.svg'] = svg(64, 64, bg + mark(ink, right, stroke=7.5), p["wordmark"] + " 小图标")
+            # 彩色 X 图标：白底，两壳缩小留白；深色模式白底调暗
+            files[f'{p["id"]}-icon{sfx}.svg'] = svg(64, 64, x_icon(reg, p, mode), p["wordmark"] + " 彩色 X 图标")
+            # 小图标（32px 以下）：留白少一些，线条加粗
+            files[f'{p["id"]}-icon-small{sfx}.svg'] = svg(64, 64, x_icon(reg, p, mode, small=True), p["wordmark"] + " 小图标")
             # 字母胶囊（默认应用图标）和元素字块（内置可选）：只给各个壳，母品牌只用两壳标志
             if p["kind"] != "master":
                 cap, ele = app_icons(reg, G, p, mode)
