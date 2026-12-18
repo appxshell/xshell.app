@@ -1,60 +1,62 @@
-# App X Shell 品牌规范
+# App X Shell brand guidelines
 
-App X Shell 给常用应用做原生、好用的壳。母品牌只有一个，壳会越来越多，所以这套规范的重点是一条公式：**新壳照着套，就自动长得像一家人。**
+English | [简体中文](README.zh.md)
 
-本页是 v0.3 草案（2026-12-18）。标志方向 B “两壳相合”已选定；母品牌用黑白灰，每个壳用一种纯色。
+App X Shell builds native, easy-to-use shells for the apps people use every day. There is one parent brand and more and more shells, so these guidelines come down to one formula: **follow it for a new shell and it automatically looks like part of the family.**
 
-## 一句话公式
+This page is the v0.3 draft (2026-12-18). Mark direction B, "two shells meeting", is chosen. The parent brand uses black, white and gray; each shell uses one solid color.
 
-> **左壳是墨，右壳换色：母品牌是灰，每个壳一种纯色。**
+## The formula
 
-- **左壳**：永远是 `ink`。它代表 App X Shell 这个平台，所有产品共用。
-- **右壳**：母品牌用 `neutral` 中性灰，整体只有黑白灰；每个壳用自己的产品色，一种纯色，不用渐变。
-- **中间不放符号**：两壳相合成一个 X，产品之间只靠颜色和名字区分。
-- **字标**：`<名称> Shell`。名称首字母大写，缩写全部大写（DSH）；名称加粗用 `ink`，“Shell”常规字重用 `ink-muted`。
+> **The left shell is ink, the right shell changes color: gray for the parent brand, one solid color for each shell.**
 
-## 产品一览
+- **Left shell**: always `ink`. It stands for the App X Shell platform and is shared by every product.
+- **Right shell**: `neutral` gray for the parent brand, so the whole mark is black, white and gray. Each shell uses its own product color, one solid color, no gradients.
+- **Nothing in the middle**: the two shells meet as one X. Products are told apart only by color and name.
+- **Wordmark**: `<Name> Shell`. The name is capitalized, and abbreviations are all caps (DSH). The name is bold in `ink`; "Shell" is regular weight in `ink-muted`.
 
-| 产品 | 字标 | 颜色 | 站点 | 仓库 | 状态 |
+## Products
+
+| Product | Wordmark | Color | Site | Repository | Status |
 |---|---|---|---|---|---|
-| 母品牌 | App X Shell | 黑白灰：左壳 `ink`，右壳 `neutral` | xshell.app | appxshell/xshell.app | 已定 |
-| DSH | DSH Shell | `dsh` DeepSeek 蓝 #4D6BFE | dsh.xshell.app | appxshell/dsh-shell | 首发 |
-| Link | Link Shell | `link` 连接青 | link.xshell.app | appxshell/link-shell | 与 DSH 并行 |
-| Browser | Browser Shell | `browser` 极速蓝 | browser.xshell.app | 排到再建 | 候选 |
-| Notes | Notes Shell | `notes` 纸页琥珀 | notes.xshell.app | 排到再建 | 候选 |
+| Parent brand | App X Shell | Black, white and gray: left shell `ink`, right shell `neutral` | xshell.app | appxshell/xshell.app | Set |
+| DSH | DSH Shell | `dsh` DeepSeek blue #4D6BFE | dsh.xshell.app | appxshell/dsh-shell | First release |
+| Link | Link Shell | `link` link teal | link.xshell.app | appxshell/link-shell | Alongside DSH |
+| Browser | Browser Shell | `browser` fast blue | browser.xshell.app | Created when scheduled | Candidate |
+| Notes | Notes Shell | `notes` page amber | notes.xshell.app | Created when scheduled | Candidate |
 
-DSH 的颜色取 DeepSeek 的品牌蓝，因为 DSH Shell 是 DeepSeek Harness 的客户端。标志本身不放 DeepSeek 的鲸鱼或其他标志。`ui.xshell` 是组件库，不是一个壳：它只用母品牌的标志加文字名，不分配产品色。
+DSH uses DeepSeek's brand blue because DSH Shell is a client for DeepSeek Harness. The mark itself carries no DeepSeek whale or other DeepSeek logo. DSH Shell is built on DeepSeek Harness and is not an official DeepSeek product. `ui.xshell` is a component library, not a shell: it uses the parent brand's mark with a text name and gets no product color.
 
-## 文件
+## Files
 
-- `assets/`：所有标志、字标组合、应用图标，浅色和深色各一套（`<id>-mark`、`<id>-lockup`、`<id>-icon`、`<id>-icon-small`、`<id>-app-capsule`、`<id>-app-element`，深色加 `-dark`）。
-- `products.json`：产品登记表，名称、产品色、域名、仓库都在这里。
-- `tools/gen.py`：生成脚本。`python3 brand/tools/gen.py brand/products.json brand/assets`
-- `tools/glyphs.json`、`tools/outline.py`：应用图标里字母的轮廓（Inter Bold，SIL OFL 1.1）和生成它的脚本，生成图标时不需要装字体。
-- `tokens.json`：颜色、字体、间距、圆角、标志尺寸。
-- 章节：[命名](naming.md)、[标志与图标](logo.md)、[展示形式](display.md)、[新增一个壳](extend.md)、[路线图](../ROADMAP.md)。
+- `assets/`: every mark, lockup and app icon, one light and one dark set (`<id>-mark`, `<id>-lockup`, `<id>-icon`, `<id>-icon-small`, `<id>-app-capsule`, `<id>-app-element`, with `-dark` for dark).
+- `products.json`: the product registry with names, product colors, domains and repositories.
+- `tools/gen.py`: the generator. `python3 brand/tools/gen.py brand/products.json brand/assets`
+- `tools/glyphs.json`, `tools/outline.py`: letter outlines used in app icons (Inter Bold, SIL OFL 1.1) and the script that makes them, so no font needs to be installed to generate icons.
+- `tokens.json`: colors, type, spacing, radii and mark sizes.
+- Chapters (Chinese): [Naming](naming.md), [Mark and icons](logo.md), [Display forms](display.md), [Adding a shell](extend.md), [Roadmap](../ROADMAP.md).
 
-改颜色或加新壳，改 `products.json` 再重新生成，不要手改 SVG。
+To change a color or add a shell, edit `products.json` and regenerate. Don't edit the SVGs by hand.
 
-## 用色
+## Color
 
-- 一个画面里只出现一种产品色，加上黑白灰。母品牌的地方（xshell.app 首页、组织主页）只用黑白灰，产品色只出现在各个壳自己的标志上。
-- 产品色只用在图形上：标志、图标、站点的强调细条。正文用 `ink`，次要文字用 `ink-muted`。
-- 浅色下每个产品色作为图形在 `paper` 上都至少 3.5:1，但都不到 4.5:1，不能写小字；写字时用 `ink`。
-- 深色主题用每个颜色的深色值，左壳变成浅色（`ink` 的深色值）。
+- Only one product color appears in a view, together with black, white and gray. Parent-brand places (the xshell.app homepage, the organization profile) use only black, white and gray; product colors appear only on each shell's own mark.
+- Product colors are for graphics only: marks, icons, and the thin accent bar on sites. Body text uses `ink`, secondary text uses `ink-muted`.
+- In light mode every product color reaches at least 3.5:1 as a graphic on `paper`, but none reaches 4.5:1, so don't use them for small text; use `ink` for text.
+- Dark mode uses each color's dark value, and the left shell turns light (the dark value of `ink`).
 
-## 这些规范用在哪里
+## Where these rules apply
 
-| 部分 | 用在哪里 | 不管哪里 |
+| Part | Where it applies | Where it doesn't |
 |---|---|---|
-| 标志、字标组合、应用图标 | 所有地方：应用、官网、仓库、商店、文档 | 不变 |
-| 产品色、`neutral` | 标志和图标；官网和各产品站点的强调细条 | 应用界面的强调色由 ui.xshell 和系统决定 |
-| 字体与字号（`文字` 这一组） | xshell.app 官网、`<id>.xshell.app` 产品站点、README 头部、发布图和演示稿这类品牌物料 | 不用在应用界面里 |
-| 字标字号（`字标` 这一组） | 字标组合里的文字，任何地方都一样 | 不变 |
-| 间距、圆角 | 官网和产品站点的卡片、页眉；`radius-icon` 用于自己画圆角的应用图标 | 应用界面的间距和圆角由 ui.xshell 决定 |
+| Mark, lockup, app icons | Everywhere: apps, website, repositories, stores, docs | Unchanged |
+| Product colors, `neutral` | Marks and icons; the accent bar on the website and product sites | Accent colors inside apps come from ui.xshell and the system |
+| Type and sizes (the `text` group) | The xshell.app website, `<id>.xshell.app` product sites, README headers, launch images, slides and other brand material | Not inside apps |
+| Wordmark sizes (the `wordmark` group) | The text in lockups, the same everywhere | Unchanged |
+| Spacing, radii | Cards and headers on the website and product sites; `radius-icon` for app icons that draw their own corners | Spacing and radii inside apps come from ui.xshell |
 
-应用里的字体字号跟随各平台系统（iOS 用 SF、Windows 用 Segoe UI、Android 用 Roboto 等），由 ui.xshell 定义。以后 ui.xshell 可以参考这里的官网字号做一套“内置风格”，但两者不绑定。
+Type inside apps follows each platform's system font (SF on iOS, Segoe UI on Windows, Roboto on Android and so on), as defined by ui.xshell. ui.xshell may later base a built-in style on the website sizes here, but the two are not tied.
 
-## 字体
+## Typeface
 
-不做自有字体，跟随系统：`sans` 族。字标用 28px（以 64px 标高为准），名称 650、“Shell” 400。正式发布前，把字标里的文字转成轮廓，避免各系统字体不同导致字标变样。
+There is no custom typeface; the system `sans` stack is used. The wordmark is 28px (against a 64px mark height), with the name at weight 650 and "Shell" at 400. Before a public release, convert the wordmark text to outlines so it looks the same on every system.

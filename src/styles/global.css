@@ -32,6 +32,7 @@ nav { display: flex; align-items: center; justify-content: space-between; height
 .brand span { color: var(--muted); }
 .links { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
 .links a:hover { color: var(--ink); }
+.links .lang { padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; line-height: 26px; margin: -4px 0; }
 
 /* 首屏 */
 .hero { padding: 120px 0 104px; border-bottom: 1px solid var(--line); }
@@ -123,7 +124,7 @@ footer { padding: 40px 0 56px; }
   .g4, .g3 { grid-template-columns: 1fr 1fr; }
   .road { grid-template-columns: 1fr 1fr; row-gap: 24px; }
   .layer { grid-template-columns: 1fr; gap: 4px; }
-  .links { display: none; }
+  .links a:not(.lang) { display: none; }
 }
 @media (max-width: 520px) {
   .wrap { padding: 0 20px; }

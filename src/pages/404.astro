@@ -1,12 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { home } from '../i18n';
+// GitHub Pages 只认一个 404.html，所以这一页中英文都放。
 ---
-<Base title="页面不存在 · App X Shell">
+<Base lang="en" title="Page not found · 页面不存在 · App X Shell">
   <main class="wrap" style="min-height:70vh;display:grid;place-content:center;justify-items:start;gap:20px">
     <Mark size={64} stroke={7} />
-    <h2>这个页面不存在。</h2>
-    <a class="btn line" href={`${base}/`}>回到首页</a>
+    <h2>This page doesn’t exist.</h2>
+    <h2 lang="zh-CN">这个页面不存在。</h2>
+    <div class="cta">
+      <a class="btn line" href={home('en')}>Back to home</a>
+      <a class="btn line" href={home('zh')} lang="zh-CN">回到首页</a>
+    </div>
   </main>
 </Base>

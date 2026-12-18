@@ -1,15 +1,16 @@
 ---
 import '../styles/global.css';
 import { palette, shells } from '../data/site';
+import { t, htmlLang, home, langs, type Lang } from '../i18n';
 
 interface Props {
+  lang: Lang;
   title?: string;
   description?: string;
+  /** 首页互为翻译时给出 hreflang；404 这类页面不给。 */
+  alternates?: boolean;
 }
-const {
-  title = 'App X Shell · 给常用应用做原生、好用的壳',
-  description = 'App X Shell 把常用的服务做成在手机、电脑和浏览器上都顺手的原生应用。开源，Apache-2.0。',
-} = Astro.props;
+const { lang, title = t[lang].title, description = t[lang].description, alternates = false } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -26,13 +27,15 @@ const vars = (mode: 'light' | 'dark') =>
 const themeCss = `:root{${vars('light')}}@media (prefers-color-scheme: dark){:root{${vars('dark')}}}`;
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates && langs.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(home(l), Astro.site)} />)}
+    {alternates && <link rel="alternate" hreflang="x-default" href={new URL(home('en'), Astro.site)} />}
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <meta name="theme-color" content={palette.paper.light} media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content={palette.paper.dark} media="(prefers-color-scheme: dark)" />
