@@ -3,7 +3,7 @@
 The App X Shell website (xshell.app, English at `/` and Chinese at `/zh/`), plus the brand system in `brand/` and the
 roadmap. Astro, deployed to GitHub Pages by `.github/workflows/deploy.yml`.
 
-Before changing anything, load the organization's skills: `npx skills add appxshell/skills` (and `npx skills add longbridge/nsh` for NSH work). They cover setup, docs, commits and pull requests, releases, and App X Shell names and brand. The same rules for people are in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md).
+Before changing anything, load the organization's skills: `npx skills add appxshell/skills` (and `npx skills add longbridge/nsh` for NSH work). They teach how to work at each stage. The rules (branches, commits, pull requests, languages, releases, names) are written only in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md); this file adds only what is particular to this repository.
 
 ## Commands
 
@@ -17,7 +17,6 @@ Before changing anything, load the organization's skills: `npx skills add appxsh
 - Every page exists in English and Chinese; a change to one is a change to both (`src/i18n/`).
 - `brand/` is the source of truth for names, colors, and logos (`naming.md`, `tokens.json`, `products.json`); the
   site and other repositories take them from here.
-- Pull requests only, English commits; workflow files are changed by a maintainer.
 
 ## Constraints
 
