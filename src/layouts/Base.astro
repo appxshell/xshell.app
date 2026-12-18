@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import { palette, shells } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'App X Shell · 给常用应用做原生、好用的壳',
+  description = 'App X Shell 把常用的服务做成在手机、电脑和浏览器上都顺手的原生应用。开源，Apache-2.0。',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// 颜色变量全部来自 brand/products.json，改品牌色只需改那一个文件。
+const vars = (mode: 'light' | 'dark') =>
+  [
+    `--paper:${palette.paper[mode]}`,
+    `--ink:${palette.ink[mode]}`,
+    `--muted:${palette.muted[mode]}`,
+    `--neutral:${palette.neutral[mode]}`,
+    ...shells.map((s) => `--${s.id}:${s.color[mode]}`),
+  ].join(';');
+const themeCss = `:root{${vars('light')}}@media (prefers-color-scheme: dark){:root{${vars('dark')}}}`;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <meta name="theme-color" content={palette.paper.light} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={palette.paper.dark} media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <style is:inline set:html={themeCss}></style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

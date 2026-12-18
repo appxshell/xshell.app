@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+import { shells } from '../data/site';
+
+const github = 'https://github.com/appxshell';
+const principles = [
+  ['跟随系统', '每个平台用它自己的样式和操作习惯，不强加一套外观。'],
+  ['多端一致', '同一件事在每台设备上步骤相同，换设备不用重新学。'],
+  ['设备直连', '数据在你的设备之间直接传，公共中继只在连不上时兜底。'],
+  ['完全开源', '代码以 Apache-2.0 开源，连接服务可以自己部署。'],
+];
+const platforms = [
+  ['iOS', 'iPhone 与 iPad'],
+  ['Android', '手机与平板'],
+  ['macOS', '原生窗口与菜单'],
+  ['Windows', '原生窗口与托盘'],
+  ['Linux', '主流桌面环境'],
+  ['网页', '<id>.xshell.app'],
+];
+const roadmap = [
+  { k: '阶段 0 · 现在', h: '打基础', p: '官网、品牌规范和应用模板；在六个目标上跑通一次 DSH 对话。', now: true },
+  { k: '阶段 1', h: '首发 DSH Shell', p: '会话、流式对话、工具审批和文件改动，各端可安装。' },
+  { k: '阶段 2', h: '第二个壳', p: '在 Browser 和 Notes 中选一个，走一遍新增一个壳的流程。' },
+  { k: '阶段 3', h: '扩展与社区', p: '可选同步、更多的壳，开放外部贡献。' },
+];
+const layerShells = shells.filter((s) => s.id !== 'link');
+---
+<Base>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#top" aria-label="App X Shell 首页">
+          <Mark size={28} stroke={7.5} />
+          <span><b style="color:var(--ink)">App X</b> Shell</span>
+        </a>
+        <div class="links">
+          <a href="#products">产品</a>
+          <a href="#principles">原则</a>
+          <a href="#platforms">平台</a>
+          <a href="#stack">结构</a>
+          <a href="#roadmap">路线</a>
+          <a href={github}>GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="top">
+      <div class="wrap">
+        <div class="row">
+          <div>
+            <div class="eyebrow">xshell.app · 开源 · Apache-2.0</div>
+            <h1>给常用应用做原生、好用的壳。</h1>
+            <p class="lead">
+              每个壳只做一件事：把你常用的一项服务，做成在手机、电脑和浏览器上都顺手的原生应用。界面跟随各平台系统，设备之间直接相连。
+            </p>
+            <div class="cta">
+              <a class="btn solid" href="#products">看看第一个壳</a>
+              <a class="btn line" href={github}>在 GitHub 上关注</a>
+            </div>
+          </div>
+          <Mark class="hero-mark" size={200} stroke={7} />
+        </div>
+      </div>
+    </div>
+
+    <section id="products">
+      <div class="wrap sec">
+        <div class="label"><span class="n">01</span>产品</div>
+        <div>
+          <h2>一个应用，一个壳。</h2>
+          <p class="sub">每个壳有自己的仓库、自己的域名和自己的颜色。先做 DSH Shell，连接层 Link Shell 同时推进。</p>
+          <div class="rows">
+            {shells.map((s) => (
+              <div class="prow">
+                <div class="icon"><Mark shell={s.id} size={34} stroke={7} label={s.wordmark} /></div>
+                <div class="pname"><b>{s.name}</b> <span>Shell</span></div>
+                <div class="pdesc">{s.desc}</div>
+                <div class="pdom">{s.domain}</div>
+                <div class:list={['pstat', { on: s.live }]}>
+                  <i class="dot" style={s.live ? `background:var(--${s.id})` : undefined}></i>{s.status}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles">
+      <div class="wrap sec">
+        <div class="label"><span class="n">02</span>原则</div>
+        <div>
+          <h2>好用，比花哨重要。</h2>
+          <p class="sub">所有壳都按这四条来做。</p>
+          <div class="grid g4">
+            {principles.map(([h, p]) => <div><h3>{h}</h3><p>{p}</p></div>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms">
+      <div class="wrap sec">
+        <div class="label"><span class="n">03</span>平台</div>
+        <div>
+          <h2>六个目标，一套用法。</h2>
+          <p class="sub">五个原生平台加一个网页版，每个壳都覆盖。</p>
+          <div class="grid g3">
+            {platforms.map(([n, d]) => <div class="plat">{n}<small>{d}</small></div>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="wrap sec">
+        <div class="label"><span class="n">04</span>结构</div>
+        <div>
+          <h2>壳很薄，底下是共用的三层。</h2>
+          <p class="sub">每个壳只写自己那部分，连接、界面和原生能力都共用。</p>
+          <div class="stack">
+            <div class="layer">
+              <b>各个壳</b>
+              <div class="chips">
+                {layerShells.map((s) => (
+                  <span class="chip"><Mark shell={s.id} size={18} stroke={8} />{s.wordmark}</span>
+                ))}
+              </div>
+            </div>
+            <div class="layer"><b>Link Shell</b><p>基于 iroh 的设备直连，打洞失败时走公共中继，也能自己部署中继。</p></div>
+            <div class="layer"><b>ui.xshell</b><p>界面组件和应用模板，由 shadcn-nsh 迁移而来，主题和自定义都在这一层。</p></div>
+            <div class="layer"><b>NSH</b><p>原生窗口、更新、导航和系统能力。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="wrap sec">
+        <div class="label"><span class="n">05</span>路线</div>
+        <div>
+          <h2>按完成条件推进，不按日期。</h2>
+          <p class="sub">每个阶段做完一件能验证的事，再进下一步。</p>
+          <div class="road">
+            {roadmap.map((r) => (
+              <div class:list={{ now: r.now }}><span class="k">{r.k}</span><h3>{r.h}</h3><p>{r.p}</p></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="brand"><Mark size={20} stroke={8} /><span>App X Shell 出品 · Apache-2.0</span></div>
+      <div>DSH Shell 基于 DeepSeek Harness 构建，不是 DeepSeek 官方产品。</div>
+    </div>
+  </footer>
+</Base>

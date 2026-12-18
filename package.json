@@ -1,0 +1,27 @@
+{
+  "name": "xshell.app",
+  "description": "App X Shell 官网",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/appxshell/xshell.app.git"
+  },
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/appxshell/xshell.app/issues"
+  },
+  "homepage": "https://github.com/appxshell/xshell.app#readme",
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

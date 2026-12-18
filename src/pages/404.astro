@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="页面不存在 · App X Shell">
+  <main class="wrap" style="min-height:70vh;display:grid;place-content:center;justify-items:start;gap:20px">
+    <Mark size={64} stroke={7} />
+    <h2>这个页面不存在。</h2>
+    <a class="btn line" href={`${base}/`}>回到首页</a>
+  </main>
+</Base>
