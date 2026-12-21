@@ -15,13 +15,6 @@ export const products = [
     "repo": "appxshell/dsh-shell"
   },
   {
-    "id": "link",
-    "name": "Link",
-    "wordmark": "Link Shell",
-    "domain": "link.xshell.app",
-    "repo": "appxshell/link-shell"
-  },
-  {
     "id": "browser",
     "name": "Browser",
     "wordmark": "Browser Shell",

@@ -21,11 +21,10 @@ App X Shell 给常用应用做原生、好用的壳。母品牌只有一个，�
 |---|---|---|---|---|---|
 | 母品牌 | App X Shell | 黑白灰：左壳 `ink`，右壳 `neutral` | xshell.app | appxshell/xshell.app | 已定 |
 | DSH | DSH Shell | `dsh` DeepSeek 蓝 #4D6BFE | dsh.xshell.app | appxshell/dsh-shell | 首发 |
-| Link | Link Shell | `link` 连接青 | link.xshell.app | appxshell/link-shell | 与 DSH 并行 |
 | Browser | Browser Shell | `browser` 极速蓝 | browser.xshell.app | 排到再建 | 候选 |
 | Notes | Notes Shell | `notes` 纸页琥珀 | notes.xshell.app | 排到再建 | 候选 |
 
-DSH 的颜色取 DeepSeek 的品牌蓝，因为 DSH Shell 是 DeepSeek Harness 的客户端。标志本身不放 DeepSeek 的鲸鱼或其他标志。DSH Shell 基于 DeepSeek Harness 构建，不是 DeepSeek 官方产品。`ui.xshell` 是组件库，不是一个壳：它只用母品牌的标志加文字名，不分配产品色。
+DSH 的颜色取 DeepSeek 的品牌蓝，因为 DSH Shell 是 DeepSeek Harness 的客户端。标志本身不放 DeepSeek 的鲸鱼或其他标志。DSH Shell 基于 DeepSeek Harness 构建，不是 DeepSeek 官方产品。`ui.xshell` 和 `link.xshell` 是平台层，不是壳：应用建在它们上面，它们自己不是用户安装的应用。它们只用母品牌的标志加文字名，不分配产品色，不做应用图标，保持黑白灰。命名规则见[命名](naming.md)。
 
 ## 文件
 

@@ -6,7 +6,7 @@ English | [简体中文](README.zh.md)
 
 The website and project-level content of App X Shell: the xshell.app website, interaction and layout guidelines, the roadmap, brand assets (logo, wordmarks), proposals, and license and trademark notes.
 
-Each shell lives in its own repository, for example [dsh-shell](https://github.com/appxshell/dsh-shell) and [link-shell](https://github.com/appxshell/link-shell).
+Each shell lives in its own repository, for example [dsh-shell](https://github.com/appxshell/dsh-shell). The platform layer the shells build on has its own repositories too: [ui](https://github.com/appxshell/ui) and [link](https://github.com/appxshell/link).
 
 ## Contents
 

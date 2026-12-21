@@ -6,7 +6,7 @@
 
 App X Shell 的官网与项目级内容：官网 xshell.app、交互与布局规范、路线图、品牌资源（logo、字标）、提案，以及许可与商标说明。
 
-各个壳在各自的仓库里，例如 [dsh-shell](https://github.com/appxshell/dsh-shell) 和 [link-shell](https://github.com/appxshell/link-shell)。
+各个壳在各自的仓库里，例如 [dsh-shell](https://github.com/appxshell/dsh-shell)。壳底下的平台层也各有仓库：[ui](https://github.com/appxshell/ui) 和 [link](https://github.com/appxshell/link)。
 
 ## 目录
 

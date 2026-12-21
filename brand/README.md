@@ -21,11 +21,10 @@ This page is the v0.3 draft (2026-12-18). Mark direction B, "two shells meeting"
 |---|---|---|---|---|---|
 | Parent brand | App X Shell | Black, white and gray: left shell `ink`, right shell `neutral` | xshell.app | appxshell/xshell.app | Set |
 | DSH | DSH Shell | `dsh` DeepSeek blue #4D6BFE | dsh.xshell.app | appxshell/dsh-shell | First release |
-| Link | Link Shell | `link` link teal | link.xshell.app | appxshell/link-shell | Alongside DSH |
 | Browser | Browser Shell | `browser` fast blue | browser.xshell.app | Created when scheduled | Candidate |
 | Notes | Notes Shell | `notes` page amber | notes.xshell.app | Created when scheduled | Candidate |
 
-DSH uses DeepSeek's brand blue because DSH Shell is a client for DeepSeek Harness. The mark itself carries no DeepSeek whale or other DeepSeek logo. DSH Shell is built on DeepSeek Harness and is not an official DeepSeek product. `ui.xshell` is a component library, not a shell: it uses the parent brand's mark with a text name and gets no product color.
+DSH uses DeepSeek's brand blue because DSH Shell is a client for DeepSeek Harness. The mark itself carries no DeepSeek whale or other DeepSeek logo. DSH Shell is built on DeepSeek Harness and is not an official DeepSeek product. `ui.xshell` and `link.xshell` are the platform layer, not shells: apps are built on them, and neither is an app you install. They use the parent brand's mark with a text name, get no product color and no app icon, and stay black, white and gray. The naming rules for them are in [Naming](naming.md).
 
 ## Files
 

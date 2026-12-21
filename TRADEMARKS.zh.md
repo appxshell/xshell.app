@@ -6,14 +6,14 @@ App X Shell 的代码以 Apache License 2.0 开源，名称和标志不在其中
 
 ## 哪些是商标
 
-- 名称 **App X Shell**，App X Shell 发布的 **`<名称> Shell`** 产品名（DSH Shell、Link Shell，以及 `brand/products.json` 里列出的），以及 **ui.xshell**。
+- 名称 **App X Shell**，App X Shell 发布的 **`<名称> Shell`** 产品名（DSH Shell，以及 `brand/products.json` 里列出的），平台层的名称 **ui.xshell** 和 **link.xshell**，以及 **Link Relay**。
 - App X Shell 标志（两个壳相合成 X）、各产品的标志和应用图标，包括 `brand/assets/` 里的所有颜色和形式。
 
 App X Shell 与 NetSarang Computer 及其 Xshell 软件没有任何关系。“Xshell” 是 NetSarang 的商标，不要把 App X Shell 写成 “Xshell” 或 “XShell”。
 
 ## 不用问就可以
 
-- **如实指代。** 在文章、评测、教程、演讲、软件包说明里用这些名称如实指代项目，比如“支持 DSH Shell”“Link Shell 的插件”。
+- **如实指代。** 在文章、评测、教程、演讲、软件包说明里用这些名称如实指代项目，比如“支持 DSH Shell”“基于 link.xshell 开发”。
 - **转发官方版本。** 原样再分发官方发布的版本，保留原名和图标，但不暗示是你做的。
 - **链接到我们。** 用未经修改的标志链接到 xshell.app 或各项目的网站。
 - **社区。** 用项目名给用户群、聊天群或聚会命名，但要写明是非官方的（“DSH Shell 非官方社区”）。
