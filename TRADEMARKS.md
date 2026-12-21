@@ -8,8 +8,9 @@ official App X Shell app from someone else's.
 
 ## What the marks are
 
-- The name **App X Shell**, and the product names in the form **`<Name> Shell`** that App X Shell publishes (DSH Shell,
-  Link Shell, and those listed in `brand/products.json`), and **ui.xshell**.
+- The name **App X Shell**, and the product names in the form **`<Name> Shell`** that App X Shell publishes (DSH Shell
+  and those listed in `brand/products.json`), the platform-layer names **ui.xshell** and **link.xshell**, and
+  **Link Relay**.
 - The App X Shell logo (two shells meeting as an X), each product's mark and app icons, in every color and form in
   `brand/assets/`.
 
@@ -19,7 +20,7 @@ write App X Shell as "Xshell" or "XShell".
 ## Fine without asking
 
 - **Saying what something is.** Use the names in plain text to refer to the projects truthfully: in articles, reviews,
-  tutorials, talks, package listings, and in "works with DSH Shell" or "a plugin for Link Shell".
+  tutorials, talks, package listings, and in "works with DSH Shell" or "built on link.xshell".
 - **Passing on official builds.** Redistribute an unmodified official release under its own name and icon, without
   suggesting you made it.
 - **Linking to us.** Use the unmodified logo to link to xshell.app or a project's site.

@@ -18,15 +18,16 @@ FONT_DIRS = [Path('/usr/share/fonts/opentype/inter'), Path.home() / '.fonts', Pa
 TAGLINES = {
     'xshell': 'Native, easy-to-use shells for the apps you use.',
     'dsh': 'A native client for DeepSeek Harness on every device.',
-    'link': 'Direct connections between your devices.',
+    'link': 'Direct device-to-device connections, built into every app.',
     'browser': 'A cross-platform browser shell.',
     'notes': 'Notes that work the same everywhere.',
     'ui': 'Interface components and the app template for App X Shell.',
     'skills': 'The conventions and agent skills of every App X Shell repository.',
 }
-# ui.xshell 是组件库，不是壳：用母品牌的标志加文字名，没有产品色，也不带 “Shell”。
+# 平台层（ui.xshell、link.xshell）不是壳：用母品牌的标志加文字名，没有产品色，也不带 “Shell”。
 EXTRA = {
     'ui': {'id': 'ui', 'kind': 'master', 'name': 'ui.xshell', 'suffix': '', 'domain': 'xshell.app'},
+    'link': {'id': 'link', 'kind': 'master', 'name': 'link.xshell', 'suffix': '', 'domain': 'link.xshell.app'},
     # appxshell/skills 是组织的规范仓库，也不是壳：同样用母品牌标志。
     'skills': {'id': 'skills', 'kind': 'master', 'name': 'appxshell/skills', 'suffix': '', 'domain': 'github.com/appxshell/skills'},
 }

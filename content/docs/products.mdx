@@ -8,11 +8,10 @@ Each shell has its own repository, its own site and its own color. Names always 
 | Product | What it does | Status |
 | --- | --- | --- |
 | [DSH Shell](https://github.com/appxshell/dsh-shell) | Brings the web features of DeepSeek Harness to every device, with the same flow on phone, computer and browser. | First, in development |
-| [Link Shell](https://github.com/appxshell/link-shell) | Devices connect directly and fall back to a relay when they can't. With one computer or server online, all your devices can reach each other, and you can host it yourself. | Alongside DSH Shell |
 | Browser Shell | A cross-platform browser shell, still being evaluated. The second shell will be this or Notes Shell. | Candidate |
 | Notes Shell | A notes shell that works the same everywhere, still being evaluated. | Candidate |
 
-Each shell's site is `<id>.xshell.app`, such as `dsh.xshell.app`. The names of DSH Shell and Link Shell link to their repositories.
+Each shell's site is `<id>.xshell.app`, such as `dsh.xshell.app`. The name of DSH Shell links to its repository.
 
 <Callout>
   DSH Shell is built on DeepSeek Harness and is not an official DeepSeek product.
@@ -20,10 +19,12 @@ Each shell's site is `<id>.xshell.app`, such as `dsh.xshell.app`. The names of D
 
 ## Shared parts
 
-Each shell writes only its own part, on three shared layers:
+Each shell writes only its own part, on three shared layers. ui.xshell and link.xshell are the platform layer: apps
+are built on them, and they aren't apps themselves.
 
-- **Link Shell**: direct device connections built on iroh, with a public relay when hole punching fails, and a relay
-  you can host yourself.
+- **link.xshell** ([appxshell/link](https://github.com/appxshell/link)): device-to-device connections built on iroh,
+  embedded in each app. A host service on your computer runs it as the host, and the app on your phone as a client.
+  Direct first, with a public relay when hole punching fails, and a relay you can host yourself (Link Relay).
 - **ui.xshell** ([appxshell/ui](https://github.com/appxshell/ui)): interface components and the app template, moving
   over from shadcn-nsh. Theming and customization live here.
 - **NSH**: native windows, updates, navigation and system features.

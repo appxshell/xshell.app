@@ -10,7 +10,6 @@ interface Props {
 const { lang } = Astro.props;
 const d = t[lang];
 const github = 'https://github.com/appxshell';
-const layerShells = shells.filter((s) => s.id !== 'link');
 ---
 <Base lang={lang} alternates>
   <header>
@@ -111,12 +110,12 @@ const layerShells = shells.filter((s) => s.id !== 'link');
             <div class="layer">
               <b>{d.stack.shells}</b>
               <div class="chips">
-                {layerShells.map((s) => (
+                {shells.map((s) => (
                   <span class="chip"><Mark shell={s.id} size={18} stroke={8} />{s.wordmark}</span>
                 ))}
               </div>
             </div>
-            <div class="layer"><b>Link Shell</b><p>{d.stack.link}</p></div>
+            <div class="layer"><b>link.xshell</b><p>{d.stack.link}</p></div>
             <div class="layer"><b>ui.xshell</b><p>{d.stack.ui}</p></div>
             <div class="layer"><b>NSH</b><p>{d.stack.nsh}</p></div>
           </div>

@@ -53,16 +53,12 @@ export const t: Record<Lang, Dict> = {
     products: {
       label: 'Products',
       h2: 'One app, one shell.',
-      sub: 'Each shell has its own repository, its own domain and its own color. DSH Shell comes first, with the Link Shell connectivity layer built alongside it.',
+      sub: 'Each shell has its own repository, its own domain and its own color. DSH Shell comes first, with link, the connectivity layer every shell embeds, built alongside it.',
     },
     shells: {
       dsh: {
         desc: 'Brings the web features of DeepSeek Harness to every device, with the same flow on phone, computer and browser.',
         status: 'First, in development',
-      },
-      link: {
-        desc: 'Devices connect directly and fall back to a relay when they can’t. With one computer or server online, all your devices can reach each other, and you can host it yourself.',
-        status: 'Alongside DSH',
       },
       browser: {
         desc: 'A cross-platform browser shell, still being evaluated. The second shell will be this or Notes.',
@@ -99,7 +95,7 @@ export const t: Record<Lang, Dict> = {
       h2: 'Thin shells on three shared layers.',
       sub: 'Each shell writes only its own part. Connectivity, interface and native features are shared.',
       shells: 'Shells',
-      link: 'Direct device connections built on iroh, with a public relay when hole punching fails, and a relay you can host yourself.',
+      link: 'Direct device connections built on iroh and embedded in each app: a host service on your computer, clients on your other devices. A public relay steps in when hole punching fails, and you can host your own.',
       ui: 'Interface components and the app template, moving over from shadcn-nsh. Theming and customization live here.',
       nsh: 'Native windows, updates, navigation and system features.',
     },
@@ -141,14 +137,10 @@ export const t: Record<Lang, Dict> = {
     products: {
       label: '产品',
       h2: '一个应用，一个壳。',
-      sub: '每个壳有自己的仓库、自己的域名和自己的颜色。先做 DSH Shell，连接层 Link Shell 同时推进。',
+      sub: '每个壳有自己的仓库、自己的域名和自己的颜色。先做 DSH Shell，各个壳都嵌入的连接层 link 同时推进。',
     },
     shells: {
       dsh: { desc: '把 DeepSeek Harness 的网页能力带到每一台设备，手机、电脑和浏览器同一套用法。', status: '首发，开发中' },
-      link: {
-        desc: '设备之间直接连通，连不上时走中继。只要有一台电脑或服务器在线，所有设备都能互通，也可以自己部署。',
-        status: '与 DSH 同步',
-      },
       browser: { desc: '跨端的浏览器壳，还在评估，第二个壳从它和 Notes 中选。', status: '候选' },
       notes: { desc: '各端一致的笔记壳，还在评估。', status: '候选' },
     },
@@ -181,7 +173,7 @@ export const t: Record<Lang, Dict> = {
       h2: '壳很薄，底下是共用的三层。',
       sub: '每个壳只写自己那部分，连接、界面和原生能力都共用。',
       shells: '各个壳',
-      link: '基于 iroh 的设备直连，打洞失败时走公共中继，也能自己部署中继。',
+      link: '基于 iroh 的设备直连，嵌在各个应用里：电脑上的宿主服务当宿主，其他设备上的应用当接入端。打洞失败时走公共中继，也能自己部署中继。',
       ui: '界面组件和应用模板，由 shadcn-nsh 迁移而来，主题和自定义都在这一层。',
       nsh: '原生窗口、更新、导航和系统能力。',
     },
