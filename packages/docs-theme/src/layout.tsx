@@ -1,7 +1,8 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+
+import { type Lang, strings } from './i18n';
+import { type ProductId, products } from './products';
 import { Wordmark, type WordmarkProps } from './Wordmark';
-import { strings, type Lang } from './i18n';
-import { products, type ProductId } from './products';
 
 export interface XShellLayoutOptions {
   /** Product id from brand/products.json; leave it out for the parent brand (xshell.app). */
@@ -16,8 +17,8 @@ export interface XShellLayoutOptions {
 }
 
 /**
- * Shared layout options for every App X Shell docs site: the wordmark in the navigation, a link back to
- * xshell.app, and the GitHub repository. Spread it into DocsLayout or HomeLayout and add your own links.
+ * Shared layout options for every App X Shell docs site: the wordmark in the navigation, a link back to xshell.app, and
+ * the GitHub repository. Spread it into DocsLayout or HomeLayout and add your own links.
  */
 export function xshellLayout({ shell, name, lang = 'en', url, repo }: XShellLayoutOptions = {}): BaseLayoutProps {
   const s = strings[lang];

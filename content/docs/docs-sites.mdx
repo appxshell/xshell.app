@@ -74,8 +74,8 @@ Follow [Fumadocs internationalization](https://www.fumadocs.dev/docs/astro/inter
 (English without a prefix), and add the theme's translations:
 
 ```ts title="src/lib/layout.shared.tsx"
-import { uiTranslations } from 'fumadocs-ui/i18n';
 import { zhTranslations } from '@appxshell/docs-theme';
+import { uiTranslations } from 'fumadocs-ui/i18n';
 
 export const translations = i18n.translations().extend(uiTranslations()).preset('zh', zhTranslations);
 ```

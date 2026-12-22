@@ -10,8 +10,8 @@ export interface MarkProps extends Omit<SVGProps<SVGSVGElement>, 'stroke'> {
 }
 
 /**
- * The App X Shell mark: two shells meeting as one X. The left shell is always ink; the right shell is
- * --xs-accent, which is neutral gray for the parent brand and the product color on a shell's site.
+ * The App X Shell mark: two shells meeting as one X. The left shell is always ink; the right shell is --xs-accent,
+ * which is neutral gray for the parent brand and the product color on a shell's site.
  */
 export function Mark({ size = 24, stroke = 7.5, label, className, ...props }: MarkProps) {
   return (

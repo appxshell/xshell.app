@@ -1,11 +1,20 @@
 {
   "name": "xshell.app",
-  "description": "App X Shell 官网",
   "private": true,
-  "type": "module",
+  "description": "App X Shell 官网",
+  "homepage": "https://github.com/appxshell/xshell.app#readme",
+  "bugs": {
+    "url": "https://github.com/appxshell/xshell.app/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/appxshell/xshell.app.git"
+  },
   "workspaces": [
     "packages/*"
   ],
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -32,14 +41,5 @@
     "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.5"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/appxshell/xshell.app.git"
-  },
-  "license": "Apache-2.0",
-  "bugs": {
-    "url": "https://github.com/appxshell/xshell.app/issues"
-  },
-  "homepage": "https://github.com/appxshell/xshell.app#readme",
   "packageManager": "bun@1.5.0"
 }

@@ -1,23 +1,23 @@
 {
   "name": "@appxshell/docs-theme",
   "version": "0.1.0",
+  "private": true,
   "description": "App X Shell theme for Fumadocs docs sites",
   "license": "Apache-2.0",
-  "private": true,
-  "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/appxshell/xshell.app.git",
     "directory": "packages/docs-theme"
   },
+  "files": [
+    "src"
+  ],
+  "type": "module",
   "exports": {
     ".": "./src/index.ts",
     "./theme.css": "./src/theme.css",
     "./tokens.css": "./src/tokens.css"
   },
-  "files": [
-    "src"
-  ],
   "scripts": {
     "tokens": "bun scripts/tokens.mjs ../../brand/tokens.json ../../brand/products.json src"
   },
