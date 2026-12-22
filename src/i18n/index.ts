@@ -41,12 +41,18 @@ export const t: Record<Lang, Dict> = {
     homeLabel: 'App X Shell home',
     switchLabel: '中文',
     switchTo: 'zh',
-    nav: { products: 'Products', principles: 'Principles', platforms: 'Platforms', stack: 'Stack', roadmap: 'Roadmap', docs: 'Docs' },
+    nav: {
+      products: 'Products',
+      principles: 'Principles',
+      platforms: 'Platforms',
+      stack: 'Stack',
+      roadmap: 'Roadmap',
+      docs: 'Docs',
+    },
     hero: {
       eyebrow: 'xshell.app · Open source · Apache-2.0',
       h1: 'Native, easy-to-use shells for the apps you use.',
-      lead:
-        'Each shell does one thing: it turns one service you use every day into a native app that feels right on your phone, computer and browser. The interface follows each platform, and your devices connect directly.',
+      lead: 'Each shell does one thing: it turns one service you use every day into a native app that feels right on your phone, computer and browser. The interface follows each platform, and your devices connect directly.',
       primary: 'See the first shell',
       secondary: 'Follow on GitHub',
     },
@@ -73,7 +79,10 @@ export const t: Record<Lang, Dict> = {
       items: [
         ['Follow the system', 'Each platform keeps its own look and habits. No one look is forced on all of them.'],
         ['Same on every device', 'The same task takes the same steps on every device, so you never relearn it.'],
-        ['Direct between devices', 'Data moves directly between your devices. The public relay only steps in when they can’t connect.'],
+        [
+          'Direct between devices',
+          'Data moves directly between your devices. The public relay only steps in when they can’t connect.',
+        ],
         ['Fully open source', 'The code is Apache-2.0, and you can host the connection service yourself.'],
       ],
     },
@@ -104,9 +113,22 @@ export const t: Record<Lang, Dict> = {
       h2: 'Moved by done criteria, not dates.',
       sub: 'Each stage finishes one thing we can verify before the next one starts.',
       items: [
-        { k: 'Stage 0 · Now', h: 'Foundations', p: 'Website, brand guidelines and the app template; one DSH conversation working on all six targets.', now: true },
-        { k: 'Stage 1', h: 'Ship DSH Shell', p: 'Sessions, streaming chat, tool approval and file changes, installable everywhere.' },
-        { k: 'Stage 2', h: 'The second shell', p: 'Pick Browser or Notes and go through the add-a-shell process once.' },
+        {
+          k: 'Stage 0 · Now',
+          h: 'Foundations',
+          p: 'Website, brand guidelines and the app template; one DSH conversation working on all six targets.',
+          now: true,
+        },
+        {
+          k: 'Stage 1',
+          h: 'Ship DSH Shell',
+          p: 'Sessions, streaming chat, tool approval and file changes, installable everywhere.',
+        },
+        {
+          k: 'Stage 2',
+          h: 'The second shell',
+          p: 'Pick Browser or Notes and go through the add-a-shell process once.',
+        },
         { k: 'Stage 3', h: 'Growth and community', p: 'Optional sync, more shells, and outside contributions.' },
       ],
     },
@@ -140,7 +162,10 @@ export const t: Record<Lang, Dict> = {
       sub: '每个壳有自己的仓库、自己的域名和自己的颜色。先做 DSH Shell，各个壳都嵌入的连接层 link 同时推进。',
     },
     shells: {
-      dsh: { desc: '把 DeepSeek Harness 的网页能力带到每一台设备，手机、电脑和浏览器同一套用法。', status: '首发，开发中' },
+      dsh: {
+        desc: '把 DeepSeek Harness 的网页能力带到每一台设备，手机、电脑和浏览器同一套用法。',
+        status: '首发，开发中',
+      },
       browser: { desc: '跨端的浏览器壳，还在评估，第二个壳从它和 Notes 中选。', status: '候选' },
       notes: { desc: '各端一致的笔记壳，还在评估。', status: '候选' },
     },

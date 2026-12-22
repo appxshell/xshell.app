@@ -1,15 +1,65 @@
 {
   "version": 4,
-  "ink": {"light": "#14161B", "dark": "#F5F4F0"},
-  "paper": {"light": "#F5F4F0", "dark": "#14161B"},
-  "secondary": {"light": "#5A5F69", "dark": "#A3A8B2"},
-  "neutral": {"name": "中性灰", "light": "#7C818B", "dark": "#8E939C"},
-  "reserved_colors": [{"name": "葡萄紫", "light": "#7A52E0", "dark": "#A98BFF"}, {"name": "草绿", "light": "#4F8F1A", "dark": "#93D14F"}, {"name": "连接青", "light": "#0C9182", "dark": "#3DD6C3"}],
-  "app_icon": {"tile": {"light": "#FFFFFF", "dark": "#D4D3CE", "dark_name": "暗光白"}, "mark_scale": {"regular": 0.74, "small": 0.84}, "mark_stroke": {"regular": 9, "small": 9.5}},
+  "ink": { "light": "#14161B", "dark": "#F5F4F0" },
+  "paper": { "light": "#F5F4F0", "dark": "#14161B" },
+  "secondary": { "light": "#5A5F69", "dark": "#A3A8B2" },
+  "neutral": { "name": "中性灰", "light": "#7C818B", "dark": "#8E939C" },
+  "reserved_colors": [
+    { "name": "葡萄紫", "light": "#7A52E0", "dark": "#A98BFF" },
+    { "name": "草绿", "light": "#4F8F1A", "dark": "#93D14F" },
+    { "name": "连接青", "light": "#0C9182", "dark": "#3DD6C3" }
+  ],
+  "app_icon": {
+    "tile": { "light": "#FFFFFF", "dark": "#D4D3CE", "dark_name": "暗光白" },
+    "mark_scale": { "regular": 0.74, "small": 0.84 },
+    "mark_stroke": { "regular": 9, "small": 9.5 }
+  },
   "products": [
-    {"id": "xshell", "kind": "master", "name": "App X", "wordmark": "App X Shell", "status": "母品牌", "color": {"name": "黑白灰"}, "domain": "xshell.app", "repo": "xshell.app"},
-    {"id": "dsh", "kind": "shell", "name": "DSH", "wordmark": "DSH Shell", "status": "首发", "color": {"name": "DeepSeek 蓝", "light": "#4D6BFE", "dark": "#7B93FF", "source": "DeepSeek 的品牌蓝"}, "domain": "dsh.xshell.app", "repo": "dsh-shell", "initial": "D", "symbol": "Ds"},
-    {"id": "browser", "kind": "shell", "name": "Browser", "wordmark": "Browser Shell", "status": "候选", "color": {"name": "极速蓝", "light": "#0284C7", "dark": "#38BDF8"}, "domain": "browser.xshell.app", "repo": "browser-shell", "initial": "B", "symbol": "Br"},
-    {"id": "notes", "kind": "shell", "name": "Notes", "wordmark": "Notes Shell", "status": "候选", "color": {"name": "纸页琥珀", "light": "#B07206", "dark": "#F2B43C"}, "domain": "notes.xshell.app", "repo": "notes-shell", "initial": "N", "symbol": "Nt"}
+    {
+      "id": "xshell",
+      "kind": "master",
+      "name": "App X",
+      "wordmark": "App X Shell",
+      "status": "母品牌",
+      "color": { "name": "黑白灰" },
+      "domain": "xshell.app",
+      "repo": "xshell.app"
+    },
+    {
+      "id": "dsh",
+      "kind": "shell",
+      "name": "DSH",
+      "wordmark": "DSH Shell",
+      "status": "首发",
+      "color": { "name": "DeepSeek 蓝", "light": "#4D6BFE", "dark": "#7B93FF", "source": "DeepSeek 的品牌蓝" },
+      "domain": "dsh.xshell.app",
+      "repo": "dsh-shell",
+      "initial": "D",
+      "symbol": "Ds"
+    },
+    {
+      "id": "browser",
+      "kind": "shell",
+      "name": "Browser",
+      "wordmark": "Browser Shell",
+      "status": "候选",
+      "color": { "name": "极速蓝", "light": "#0284C7", "dark": "#38BDF8" },
+      "domain": "browser.xshell.app",
+      "repo": "browser-shell",
+      "initial": "B",
+      "symbol": "Br"
+    },
+    {
+      "id": "notes",
+      "kind": "shell",
+      "name": "Notes",
+      "wordmark": "Notes Shell",
+      "status": "候选",
+      "color": { "name": "纸页琥珀", "light": "#B07206", "dark": "#F2B43C" },
+      "domain": "notes.xshell.app",
+      "repo": "notes-shell",
+      "initial": "N",
+      "symbol": "Nt"
+    }
   ]
 }

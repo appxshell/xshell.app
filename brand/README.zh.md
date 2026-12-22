@@ -17,12 +17,12 @@ App X Shell 给常用应用做原生、好用的壳。母品牌只有一个，�
 
 ## 产品一览
 
-| 产品 | 字标 | 颜色 | 站点 | 仓库 | 状态 |
-|---|---|---|---|---|---|
-| 母品牌 | App X Shell | 黑白灰：左壳 `ink`，右壳 `neutral` | xshell.app | appxshell/xshell.app | 已定 |
-| DSH | DSH Shell | `dsh` DeepSeek 蓝 #4D6BFE | dsh.xshell.app | appxshell/dsh-shell | 首发 |
-| Browser | Browser Shell | `browser` 极速蓝 | browser.xshell.app | 排到再建 | 候选 |
-| Notes | Notes Shell | `notes` 纸页琥珀 | notes.xshell.app | 排到再建 | 候选 |
+| 产品    | 字标          | 颜色                               | 站点               | 仓库                 | 状态 |
+| ------- | ------------- | ---------------------------------- | ------------------ | -------------------- | ---- |
+| 母品牌  | App X Shell   | 黑白灰：左壳 `ink`，右壳 `neutral` | xshell.app         | appxshell/xshell.app | 已定 |
+| DSH     | DSH Shell     | `dsh` DeepSeek 蓝 #4D6BFE          | dsh.xshell.app     | appxshell/dsh-shell  | 首发 |
+| Browser | Browser Shell | `browser` 极速蓝                   | browser.xshell.app | 排到再建             | 候选 |
+| Notes   | Notes Shell   | `notes` 纸页琥珀                   | notes.xshell.app   | 排到再建             | 候选 |
 
 DSH 的颜色取 DeepSeek 的品牌蓝，因为 DSH Shell 是 DeepSeek Harness 的客户端。标志本身不放 DeepSeek 的鲸鱼或其他标志。DSH Shell 基于 DeepSeek Harness 构建，不是 DeepSeek 官方产品。`ui.xshell` 和 `link.xshell` 是平台层，不是壳：应用建在它们上面，它们自己不是用户安装的应用。它们只用母品牌的标志加文字名，不分配产品色，不做应用图标，保持黑白灰。命名规则见[命名](naming.md)。
 
@@ -48,13 +48,13 @@ DSH 的颜色取 DeepSeek 的品牌蓝，因为 DSH Shell 是 DeepSeek Harness �
 
 ## 这些规范用在哪里
 
-| 部分 | 用在哪里 | 不管哪里 |
-|---|---|---|
-| 标志、字标组合、应用图标 | 所有地方：应用、官网、仓库、商店、文档 | 不变 |
-| 产品色、`neutral` | 标志和图标；官网和各产品站点的强调细条；ui.xshell 品牌主题下各个壳应用里的强调色 | 平台主题下，应用界面的强调色跟随系统 |
-| 字体与字号（`文字` 这一组） | xshell.app 官网、`<id>.xshell.app` 产品站点、README 头部、发布图和演示稿这类品牌物料 | 不用在应用界面里 |
-| 字标字号（`字标` 这一组） | 字标组合里的文字，任何地方都一样 | 不变 |
-| 间距、圆角 | 官网和产品站点的卡片、页眉；`radius-icon` 用于自己画圆角的应用图标；ui.xshell 品牌主题下应用界面的间距和圆角 | 平台主题下，应用界面的间距和圆角由平台主题决定 |
+| 部分                        | 用在哪里                                                                                                     | 不管哪里                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| 标志、字标组合、应用图标    | 所有地方：应用、官网、仓库、商店、文档                                                                       | 不变                                           |
+| 产品色、`neutral`           | 标志和图标；官网和各产品站点的强调细条；ui.xshell 品牌主题下各个壳应用里的强调色                             | 平台主题下，应用界面的强调色跟随系统           |
+| 字体与字号（`文字` 这一组） | xshell.app 官网、`<id>.xshell.app` 产品站点、README 头部、发布图和演示稿这类品牌物料                         | 不用在应用界面里                               |
+| 字标字号（`字标` 这一组）   | 字标组合里的文字，任何地方都一样                                                                             | 不变                                           |
+| 间距、圆角                  | 官网和产品站点的卡片、页眉；`radius-icon` 用于自己画圆角的应用图标；ui.xshell 品牌主题下应用界面的间距和圆角 | 平台主题下，应用界面的间距和圆角由平台主题决定 |
 
 应用里的字体字号跟随各平台系统（iOS 用 SF、Windows 用 Segoe UI、Android 用 Roboto 等），由 ui.xshell 定义。ui.xshell 的品牌主题从这里取颜色、圆角和间距；应用里的字号仍用 ui.xshell 自己的字阶。
 

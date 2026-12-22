@@ -3,14 +3,18 @@
 The App X Shell website (xshell.app, English at `/` and Chinese at `/zh/`), plus the brand system in `brand/` and the
 roadmap. Astro, deployed to GitHub Pages by `.github/workflows/deploy.yml`.
 
-Before changing anything, load the organization's skills: `npx skills add appxshell/skills` (and `npx skills add longbridge/nsh` for NSH work). They teach how to work at each stage. The rules (branches, commits, pull requests, languages, releases, names) are written only in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md); this file adds only what is particular to this repository.
+Before changing anything, load the organization's skills: `bunx skills add appxshell/skills` (and `bunx skills add longbridge/nsh` for NSH work). They teach how to work at each stage. The rules (branches, commits, pull requests, languages, releases, names) are written only in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md); this file adds only what is particular to this repository.
 
 ## Commands
 
-- `npm ci`: installs from `package-lock.json`.
-- `npm run dev`: local site.
-- `npm run build`: builds into `dist/`, including the docs; it is the only check so far.
-- `npm run tokens -w @appxshell/docs-theme`: regenerates the docs theme's colors and product list after `brand/` changes.
+Bun 1.5 or later runs everything (`bunfig.toml`); Node.js is not needed.
+
+- `bun install --frozen-lockfile`: installs the site and the packages in `packages/*`, a Bun workspace, from `bun.lock`.
+- `bun run dev`: local site.
+- `bun run check`: format, lint and type checks. Astro files are not covered, so also run the build.
+- `bun run fix`: fixes what format and lint can.
+- `bun run build`: builds into `dist/`, including the docs.
+- `bun run --filter @appxshell/docs-theme tokens`: regenerates the docs theme's colors and product list after `brand/` changes.
 - `python3 -I brand/tools/social.py brand/products.json <out> <id>`: regenerates a social preview.
 
 ## Working here
