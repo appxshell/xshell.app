@@ -21,12 +21,13 @@ The website is built with [Astro](https://astro.build). The source is in `src/`,
 The docs at `/docs` and `/zh/docs` are built with [Fumadocs](https://www.fumadocs.dev/docs/astro) in the same Astro project: pages are in `content/docs/` (`page.mdx` in English, `page.zh.mdx` in Chinese), the code is in `src/docs/`, and the look comes from `packages/docs-theme/`.
 
 ```sh
-npm install
-npm run dev      # local preview
-npm run build    # output in dist/
+bun install
+bun run dev      # local preview
+bun run build    # output in dist/
+bun run check    # type, lint and format checks
 ```
 
-Requires Node 22.23.4 or later.
+Requires [Bun](https://bun.com) 1.5 or later. Node.js is not needed.
 
 ## License
 

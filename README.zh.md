@@ -21,12 +21,13 @@ App X Shell 的官网与项目级内容：官网 xshell.app、交互与布局规
 `/docs` 和 `/zh/docs` 的文档用 [Fumadocs](https://www.fumadocs.dev/docs/astro) 搭在同一个 Astro 项目里：页面在 `content/docs/`（英文 `page.mdx`，中文 `page.zh.mdx`），代码在 `src/docs/`，外观来自 `packages/docs-theme/`。
 
 ```sh
-npm install
-npm run dev      # 本地预览
-npm run build    # 产出到 dist/
+bun install
+bun run dev      # 本地预览
+bun run build    # 产出到 dist/
+bun run check    # 检查格式、lint 和类型
 ```
 
-需要 Node 22.23.4 或更高版本。
+需要 [Bun](https://bun.com) 1.5 或更高版本，不需要 Node.js。
 
 ## 许可
 

@@ -1,11 +1,11 @@
 // Generates src/tokens.css and src/products.ts from the brand files in xshell.app/brand.
-// Usage: node scripts/tokens.mjs <brand/tokens.json> <brand/products.json> <out dir>
+// Usage: bun scripts/tokens.mjs <brand/tokens.json> <brand/products.json> <out dir>
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [tokensPath, productsPath, outDir] = process.argv.slice(2);
 if (!tokensPath || !productsPath || !outDir) {
-  console.error('usage: node scripts/tokens.mjs <tokens.json> <products.json> <out dir>');
+  console.error('usage: bun scripts/tokens.mjs <tokens.json> <products.json> <out dir>');
   process.exit(1);
 }
 

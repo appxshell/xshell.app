@@ -21,8 +21,8 @@ export const shells = brand.products
   }));
 
 export const palette = {
-  paper: brand.paper as Color,
-  ink: brand.ink as Color,
-  muted: brand.secondary as Color,
+  paper: brand.paper,
+  ink: brand.ink,
+  muted: brand.secondary,
   neutral,
 };

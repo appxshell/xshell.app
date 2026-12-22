@@ -24,9 +24,9 @@
 颜色和产品来自 `brand/tokens.json` 和 `brand/products.json`。改完以后运行：
 
 ```sh
-npm run tokens -w @appxshell/docs-theme
+bun run --filter @appxshell/docs-theme tokens
 ```
 
 ## 现状
 
-xshell.app 的文档通过 npm workspace 直接使用它。还没发布到 npm（`"private": true`）。
+xshell.app 的文档通过 Bun workspace 直接使用它。还没发布到 npm（`"private": true`）。

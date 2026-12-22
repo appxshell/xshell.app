@@ -25,9 +25,9 @@ How a project uses it is written up at [xshell.app/docs/docs-sites](https://xshe
 Colors and products come from `brand/tokens.json` and `brand/products.json`. After changing them, run:
 
 ```sh
-npm run tokens -w @appxshell/docs-theme
+bun run --filter @appxshell/docs-theme tokens
 ```
 
 ## Status
 
-Used by the xshell.app docs through an npm workspace. It is not published to npm yet (`"private": true`).
+Used by the xshell.app docs through a Bun workspace. It is not published to npm yet (`"private": true`).

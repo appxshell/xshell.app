@@ -17,7 +17,7 @@
   },
   "files": ["src"],
   "scripts": {
-    "tokens": "node scripts/tokens.mjs ../../brand/tokens.json ../../brand/products.json src"
+    "tokens": "bun scripts/tokens.mjs ../../brand/tokens.json ../../brand/products.json src"
   },
   "peerDependencies": {
     "fumadocs-core": "^17.0.0",
