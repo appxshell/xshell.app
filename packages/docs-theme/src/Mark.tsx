@@ -1,6 +1,6 @@
-import type { SVGProps } from 'react';
+import type { SVGProps } from "react";
 
-export interface MarkProps extends Omit<SVGProps<SVGSVGElement>, 'stroke'> {
+export interface MarkProps extends Omit<SVGProps<SVGSVGElement>, "stroke"> {
   /** Size in pixels. */
   size?: number;
   /** Stroke width in the 64-unit grid: 7 for the standard mark, 7.5 below 32px (brand/tokens.json). */
@@ -19,8 +19,8 @@ export function Mark({ size = 24, stroke = 7.5, label, className, ...props }: Ma
       viewBox="0 0 64 64"
       width={size}
       height={size}
-      className={['xs-mark', className].filter(Boolean).join(' ')}
-      role={label ? 'img' : undefined}
+      className={["xs-mark", className].filter(Boolean).join(" ")}
+      role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
       {...props}

@@ -1,5 +1,5 @@
-import { Mark } from './Mark';
-import { type ProductId, products } from './products';
+import { Mark } from "./Mark";
+import { type ProductId, products } from "./products";
 
 export interface WordmarkProps {
   /** Product id from brand/products.json; leave it out for the parent brand. */
@@ -11,16 +11,16 @@ export interface WordmarkProps {
 }
 
 /** The mark with "<Name> Shell": the name bold in ink, "Shell" regular in ink-muted (brand/naming.md). */
-export function Wordmark({ shell = 'xshell', name, suffix }: WordmarkProps) {
+export function Wordmark({ shell = "xshell", name, suffix }: WordmarkProps) {
   const product = products.find((p) => p.id === shell);
   return (
     <span className="inline-flex items-center gap-2 text-[15px] tracking-[-0.01em]">
       <Mark size={22} stroke={7.5} />
       {name ? (
-        <span className="font-[650] text-fd-foreground">{name}</span>
+        <span className="text-fd-foreground font-[650]">{name}</span>
       ) : (
         <span>
-          <span className="font-[650] text-fd-foreground">{product?.name}</span>{' '}
+          <span className="text-fd-foreground font-[650]">{product?.name}</span>{" "}
           <span className="text-fd-muted-foreground">Shell</span>
         </span>
       )}
