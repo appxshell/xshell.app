@@ -1,6 +1,6 @@
-import type { APIRoute, GetStaticPaths } from 'astro';
+import type { APIRoute, GetStaticPaths } from "astro";
 
-import { docsLlms } from '@/docs/source';
+import { docsLlms } from "@/docs/source";
 
 // /llms.txt, /llms-full.txt and a Markdown copy of every docs page (/docs/<page>.md), for agents.
 export const prerender = true;

@@ -39,8 +39,8 @@ bun create fumadocs-app@latest --template astro
 Install `@appxshell/docs-theme`, then replace the Fumadocs color imports in the site's CSS:
 
 ```css title="src/styles/global.css"
-@import 'tailwindcss';
-@import '@appxshell/docs-theme/theme.css';
+@import "tailwindcss";
+@import "@appxshell/docs-theme/theme.css";
 ```
 
 </Step>
@@ -55,10 +55,10 @@ Put the product id from `brand/products.json` on the page's `<html>` element, an
 ```
 
 ```tsx title="src/lib/layout.shared.tsx"
-import { xshellLayout } from '@appxshell/docs-theme';
+import { xshellLayout } from "@appxshell/docs-theme";
 
-export function baseOptions(lang: 'en' | 'zh' = 'en') {
-  return xshellLayout({ shell: 'dsh', lang });
+export function baseOptions(lang: "en" | "zh" = "en") {
+  return xshellLayout({ shell: "dsh", lang });
 }
 ```
 
@@ -74,10 +74,10 @@ Follow [Fumadocs internationalization](https://www.fumadocs.dev/docs/astro/inter
 (English without a prefix), and add the theme's translations:
 
 ```ts title="src/lib/layout.shared.tsx"
-import { zhTranslations } from '@appxshell/docs-theme';
-import { uiTranslations } from 'fumadocs-ui/i18n';
+import { zhTranslations } from "@appxshell/docs-theme";
+import { uiTranslations } from "fumadocs-ui/i18n";
 
-export const translations = i18n.translations().extend(uiTranslations()).preset('zh', zhTranslations);
+export const translations = i18n.translations().extend(uiTranslations()).preset("zh", zhTranslations);
 ```
 
 Write each page twice: `page.mdx` in English and `page.zh.mdx` in Chinese.

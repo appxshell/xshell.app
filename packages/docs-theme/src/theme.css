@@ -8,11 +8,11 @@
  * is used only for graphics: the right shell of the mark and the bar beside the current page in the sidebar.
  * It never colors small text, because product colors are only about 3.5:1 on paper (see brand/tokens.json).
  */
-@import 'fumadocs-ui/css/preset.css';
-@import './tokens.css';
+@import "fumadocs-ui/css/preset.css";
+@import "./tokens.css";
 
 /* Let Tailwind see the class names used by this package's components. */
-@source './';
+@source "./";
 
 /*
  * Surfaces for both themes, all mixed from the brand tokens so light and dark follow tokens.css. The page is paper;
@@ -111,7 +111,7 @@
  * carries an opaque sticky header's color up into the status bar, so with the translucent one the text scrolling
  * underneath showed above the header.
  */
-#nd-subnav[data-transparent='false'] {
+#nd-subnav[data-transparent="false"] {
   background-color: var(--color-fd-background);
 }
 
@@ -136,7 +136,7 @@
 }
 
 /* The current page in the sidebar: ink text and a thin bar in the product color. */
-#nd-sidebar a[data-active='true'] {
+#nd-sidebar a[data-active="true"] {
   color: var(--xs-ink);
   background: color-mix(in srgb, var(--xs-ink) 8%, transparent);
   box-shadow: inset 2px 0 0 var(--xs-accent);

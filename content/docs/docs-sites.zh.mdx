@@ -36,8 +36,8 @@ bun create fumadocs-app@latest --template astro
 装上 `@appxshell/docs-theme`，把站点 CSS 里 Fumadocs 的配色引入换成：
 
 ```css title="src/styles/global.css"
-@import 'tailwindcss';
-@import '@appxshell/docs-theme/theme.css';
+@import "tailwindcss";
+@import "@appxshell/docs-theme/theme.css";
 ```
 
 </Step>
@@ -52,10 +52,10 @@ bun create fumadocs-app@latest --template astro
 ```
 
 ```tsx title="src/lib/layout.shared.tsx"
-import { xshellLayout } from '@appxshell/docs-theme';
+import { xshellLayout } from "@appxshell/docs-theme";
 
-export function baseOptions(lang: 'en' | 'zh' = 'en') {
-  return xshellLayout({ shell: 'dsh', lang });
+export function baseOptions(lang: "en" | "zh" = "en") {
+  return xshellLayout({ shell: "dsh", lang });
 }
 ```
 
@@ -69,10 +69,10 @@ export function baseOptions(lang: 'en' | 'zh' = 'en') {
 按 [Fumadocs 国际化](https://www.fumadocs.dev/docs/astro/internationalization)设好 `en` 和 `zh`（英文不带前缀），再加上主题包里的中文：
 
 ```ts title="src/lib/layout.shared.tsx"
-import { zhTranslations } from '@appxshell/docs-theme';
-import { uiTranslations } from 'fumadocs-ui/i18n';
+import { zhTranslations } from "@appxshell/docs-theme";
+import { uiTranslations } from "fumadocs-ui/i18n";
 
-export const translations = i18n.translations().extend(uiTranslations()).preset('zh', zhTranslations);
+export const translations = i18n.translations().extend(uiTranslations()).preset("zh", zhTranslations);
 ```
 
 每页写两份：英文 `page.mdx`，中文 `page.zh.mdx`。

@@ -19,7 +19,7 @@
     "./tokens.css": "./src/tokens.css"
   },
   "scripts": {
-    "tokens": "bun scripts/tokens.mjs ../../brand/tokens.json ../../brand/products.json src"
+    "tokens": "bun scripts/tokens.mjs ../../brand/tokens.json ../../brand/products.json src && bun fmt src/products.ts src/tokens.css"
   },
   "peerDependencies": {
     "fumadocs-core": "^17.0.0",

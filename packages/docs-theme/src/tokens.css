@@ -28,14 +28,14 @@
   --xs-accent: var(--xs-neutral);
 }
 
-html[data-shell='dsh'] {
+html[data-shell="dsh"] {
   --xs-accent: var(--xs-dsh);
 }
 
-html[data-shell='browser'] {
+html[data-shell="browser"] {
   --xs-accent: var(--xs-browser);
 }
 
-html[data-shell='notes'] {
+html[data-shell="notes"] {
   --xs-accent: var(--xs-notes);
 }

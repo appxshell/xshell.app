@@ -22,7 +22,7 @@ def main(reg_path, font_path, out_path):
            "license": "SIL Open Font License 1.1",
            "unitsPerEm": font["head"].unitsPerEm, "glyphs": glyphs}
     with open(out_path, "w") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+        json.dump(out, f, ensure_ascii=False, indent=2)
         f.write("\n")
     print(" ".join(chars))
 

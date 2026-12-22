@@ -1,4 +1,4 @@
 /* Docs pages only: Tailwind, Fumadocs and the App X Shell theme. The rest of the site keeps src/styles/global.css. */
-@import 'tailwindcss';
-@import '@appxshell/docs-theme/theme.css';
-@source './';
+@import "tailwindcss";
+@import "@appxshell/docs-theme/theme.css";
+@source "./";
