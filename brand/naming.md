@@ -11,14 +11,14 @@
 
 ## 各处的写法
 
-| 用在哪 | 规则 | 例子（DSH） |
-|---|---|---|
-| 产品名 | `<名称> Shell` | DSH Shell |
-| 站点 | `<id>.xshell.app` | dsh.xshell.app |
-| 仓库 | `appxshell/<id>-shell` | appxshell/dsh-shell |
-| 包名 | `@appxshell/<id>` | @appxshell/dsh |
-| 应用标识 | `app.xshell.<id>` | app.xshell.dsh |
-| 资源文件 | `<id>-mark.svg`、`<id>-lockup.svg`、`<id>-icon.svg`，深色加 `-dark` | dsh-icon-dark.svg |
+| 用在哪   | 规则                                                                | 例子（DSH）         |
+| -------- | ------------------------------------------------------------------- | ------------------- |
+| 产品名   | `<名称> Shell`                                                      | DSH Shell           |
+| 站点     | `<id>.xshell.app`                                                   | dsh.xshell.app      |
+| 仓库     | `appxshell/<id>-shell`                                              | appxshell/dsh-shell |
+| 包名     | `@appxshell/<id>`                                                   | @appxshell/dsh      |
+| 应用标识 | `app.xshell.<id>`                                                   | app.xshell.dsh      |
+| 资源文件 | `<id>-mark.svg`、`<id>-lockup.svg`、`<id>-icon.svg`，深色加 `-dark` | dsh-icon-dark.svg   |
 
 `<id>` 是名称的全小写形式，只用 a 到 z 和数字。产品名用大写，`<id>` 永远小写。
 
@@ -26,12 +26,12 @@
 
 平台层是应用建在上面、但自己不是应用的部分：界面层 ui 和连接层 link。用户不会单独安装它们，所以不叫 `<名称> Shell`。
 
-| 用在哪 | 规则 | 例子（link） |
-|---|---|---|
-| 对外名称 | `<id>.xshell`，全小写 | link.xshell |
-| 站点 | `<id>.xshell.app` | link.xshell.app |
-| 仓库 | `appxshell/<id>` | appxshell/link |
-| 包名 | `xshell-<id>` | xshell-link |
+| 用在哪   | 规则                  | 例子（link）    |
+| -------- | --------------------- | --------------- |
+| 对外名称 | `<id>.xshell`，全小写 | link.xshell     |
+| 站点     | `<id>.xshell.app`     | link.xshell.app |
+| 仓库     | `appxshell/<id>`      | appxshell/link  |
+| 包名     | `xshell-<id>`         | xshell-link     |
 
 - 句中可以直接写 `<id>`（比如“DSH 嵌入 link”），但不写成 “Link Shell”。
 - 平台层不分配产品色、不做应用图标，只用母品牌的黑白灰标志加文字名。

@@ -56,8 +56,9 @@
  * keeps the ones that only appear in inline styles (the callout colors), which Tailwind would otherwise drop.
  */
 @theme static {
-  --font-sans: -apple-system, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC',
-    'Microsoft YaHei', system-ui, sans-serif;
+  --font-sans:
+    -apple-system, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei',
+    system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --color-fd-background: var(--xs-paper);
