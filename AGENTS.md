@@ -10,7 +10,8 @@ Before changing anything, load the organization's skills: `bunx skills add appxs
 Bun 1.5 or later runs everything (`bunfig.toml`); Node.js is not needed.
 
 - `bun install --frozen-lockfile`: installs the site and the packages in `packages/*`, a Bun workspace, from `bun.lock`.
-  Installing also turns on `.githooks/pre-commit`, which formats staged files on every commit.
+  Installing also turns on `.githooks/pre-commit`, which fixes lint and formats staged files on every commit. In a
+  new clone run `bun run check` once first: it generates the Astro types that lint needs.
 - `bun run dev`: local site.
 - `bun run check`: format, lint and type checks. Astro files are not covered, so also run the build.
 - `bun run fix`: fixes what format and lint can.
