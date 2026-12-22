@@ -1,3 +1,4 @@
+import { Footer } from '@appxshell/docs-theme';
 import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
 import type { TOCItemType } from 'fumadocs-core/toc';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
@@ -8,10 +9,10 @@ import {
   MarkdownCopyButton,
   ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/docs/page';
-import { Footer } from '@appxshell/docs-theme';
-import { Provider, type ProviderProps } from './provider';
-import { baseOptions } from './layout.shared';
+
 import type { DocsLang } from './i18n';
+import { baseOptions } from './layout.shared';
+import { Provider, type ProviderProps } from './provider';
 
 export interface DocsProps extends ProviderProps {
   tree: SerializedPageTree;
@@ -38,7 +39,7 @@ export function Docs({ tree, title, description, toc, markdownUrl, githubUrl, ch
         <DocsPage toc={toc} footer={{ children: <Footer lang={lang} note={dshNote[lang]} /> }}>
           <DocsTitle>{title}</DocsTitle>
           <DocsDescription>{description}</DocsDescription>
-          <div className="flex flex-row gap-2 items-center border-b -mt-4 pb-6">
+          <div className="-mt-4 flex flex-row items-center gap-2 border-b pb-6">
             <MarkdownCopyButton markdownUrl={markdownUrl} />
             <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
           </div>

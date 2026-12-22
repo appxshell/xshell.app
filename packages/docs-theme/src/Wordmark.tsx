@@ -1,5 +1,5 @@
 import { Mark } from './Mark';
-import { products, type ProductId } from './products';
+import { type ProductId, products } from './products';
 
 export interface WordmarkProps {
   /** Product id from brand/products.json; leave it out for the parent brand. */

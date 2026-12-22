@@ -1,6 +1,7 @@
-import { uiTranslations } from 'fumadocs-ui/i18n';
 import { xshellLayout, zhTranslations } from '@appxshell/docs-theme';
-import { i18n, type DocsLang } from './i18n';
+import { uiTranslations } from 'fumadocs-ui/i18n';
+
+import { type DocsLang, i18n } from './i18n';
 
 export const translations = i18n
   .translations()

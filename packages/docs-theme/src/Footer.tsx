@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
+
+import { type Lang, strings } from './i18n';
 import { Mark } from './Mark';
-import { strings, type Lang } from './i18n';
 
 export interface FooterProps {
   lang?: Lang;
